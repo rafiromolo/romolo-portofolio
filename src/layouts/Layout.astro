@@ -2,14 +2,24 @@
 import "../styles/global.css";
 import "../styles/logos.css";
 import Header from "../components/layout/Header.astro";
+import MinimalHeader from "../components/layout/MinimalHeader.astro";
+import NoHeader from "../components/layout/NoHeader.astro";
 import Footer from "../components/layout/Footer.astro";
+import NoFooter from "../components/layout/NoFooter.astro";
 
 export interface Props {
   title: string;
   description?: string;
+  header?: "default" | "minimal" | "none";
+  showFooter?: boolean;
 }
 
-const { title = "Default Title", description } = Astro.props;
+const {
+  title = "Default Title",
+  description,
+  header = "default",
+  showFooter = true,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -23,9 +33,12 @@ const { title = "Default Title", description } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <Header />
+    {header === "default" && <Header />}
+    {header === "minimal" && <MinimalHeader />}
+    {header === "none" && <NoHeader />}
     <slot />
-    <Footer />
+    {showFooter && <Footer />}
+    {!showFooter && <NoFooter />}
   </body>
 </html>
 
