@@ -1,15 +1,12 @@
 export type BirthdayPhase = "countdown" | "birthday";
+export type ActiveGift = null | "letter" | "memories" | "cake";
 
-const BIRTHDAY_DATE = new Date(
-    "2026-11-22T00:00:00+07:00"
-).getTime();
+export const BIRTHDAY_DATE = new Date("2026-11-22T00:00:00+07:00").getTime();
 
 export function getBirthdayPhase(): BirthdayPhase {
-    return Date.now() >= BIRTHDAY_DATE
-        ? "birthday"
-        : "countdown"
+  return Date.now() >= BIRTHDAY_DATE ? "birthday" : "countdown";
 }
 
 export function isBirthday(): boolean {
-    return getBirthdayPhase() === "birthday";
+  return getBirthdayPhase() === "birthday";
 }

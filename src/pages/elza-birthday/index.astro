@@ -1,633 +1,1410 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { getBirthdayPhase } from "../../scripts/birthday/birthday-state";
 
-const initialPhase = getBirthdayPhase();
+/* =========================================================
+   KONTEN — edit bagian ini saja untuk mengubah isi halaman
+   ========================================================= */
+
+// Waktu ulang tahun (WIB). Countdown selesai tepat pada waktu ini,
+// lalu bagian "Birthday morning" otomatis tampil.
+const BIRTHDAY_ISO = "2026-12-22T00:00:00+07:00";
+const DATE_LABEL = "December 22";
+
+const HER_NAME = "Elza";
+const MY_NAME = "Rafi";
+
+// TODO: ganti dengan isi surat yang sebenarnya.
+const letter = {
+  greeting: `Dearest ${HER_NAME},`,
+  paragraphs: [
+    "Another year around the sun with you has been my favorite chapter yet. I love the way you make ordinary Tuesday mornings feel unhurried, the quiet concentration when you read in the afternoon sun, and the warmth you bring into every room you enter.",
+    "Thank you for every shared coffee, every late-night walk, and every gentle moment in between. I hope this year brings you as much kindness and light as you give so effortlessly to everyone around you.",
+  ],
+  signoff: "Always yours,",
+};
+
+// TODO: ganti dengan momen yang sebenarnya.
+// Taruh foto di public/assets/img/elza-birthday/ lalu isi `image`,
+// contoh: image: "/assets/img/elza-birthday/memory-1.jpg"
+// Selama `image` kosong, kartu menampilkan placeholder.
+const memories: {
+  title: string;
+  meta: string;
+  caption: string;
+  image?: string;
+  alt?: string;
+}[] = [
+  {
+    title: "Our favorite moment #1",
+    meta: "Date · Place",
+    caption: "A short line about this memory.",
+  },
+  {
+    title: "Our favorite moment #2",
+    meta: "Date · Place",
+    caption: "A short line about this memory.",
+  },
+  {
+    title: "Our favorite moment #3",
+    meta: "Date · Place",
+    caption: "A short line about this memory.",
+  },
+];
+
+const giftOptions = [
+  {
+    key: "letter",
+    icon: "mail",
+    title: "Letter",
+    text: "A handwritten note on warm paper, saved just for today.",
+    cta: "Read the letter",
+  },
+  {
+    key: "pictures",
+    icon: "images",
+    title: "Pictures",
+    text: "Three favorite frames from our quietest days together.",
+    cta: "View memories",
+  },
+  {
+    key: "cake",
+    icon: "cake",
+    title: "Cake",
+    text: "Three lit candles waiting for your birthday wish.",
+    cta: "Make a wish",
+  },
+];
+
+// Ikon inline (gaya Lucide) supaya tidak perlu memuat font ikon eksternal.
+const icons: Record<string, string> = {
+  heart:
+    '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  sparkles:
+    '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  images:
+    '<path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/>',
+  cake: '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/>',
+};
+
+const countdownTiles = [
+  { key: "days", label: "Days" },
+  { key: "hours", label: "Hours" },
+  { key: "minutes", label: "Minutes" },
+  { key: "seconds", label: "Seconds" },
+];
 ---
 
-<Layout title="Elza's Birthday" header="none" showFooter={false}>
-  <main class="birthday-page">
-    <section id="countdown-view" hidden={initialPhase !== "countdown"}>
-      <!-- Decorative background -->
-      <div class="background-glow glow-one"></div>
-      <div class="background-glow glow-two"></div>
-  
-      <!-- Floating decorations -->
-      <div class="floating-decoration decoration-one">♡</div>
-      <div class="floating-decoration decoration-two">✦</div>
-      <div class="floating-decoration decoration-three">♡</div>
-      <div class="floating-decoration decoration-four">✧</div>
-      <div class="floating-decoration decoration-five">♡</div>
-  
-      <!-- Main content -->
-      <section class="birthday-content">
-        <div class="top-label">
-          <span class="label-line"></span>
-          <span>SOMETHING SPECIAL IS ON ITS WAY</span>
-          <span class="label-line"></span>
-        </div>
-  
-        <div class="heart-icon">♡</div>
-  
-        <h1>
-          Something Beautiful
-          <span>Is Coming.</span>
-        </h1>
-  
-        <p class="subtitle">
-          A special day is getting closer, and someone deserves all the happiness
-          in the world.
-        </p>
-  
-        <div class="countdown-wrapper">
-          <p class="countdown-heading">UNTIL YOUR SPECIAL DAY</p>
-  
-          <div class="countdown-grid">
-            <div class="countdown-card">
-              <span class="countdown-number" id="days">
-                00
-              </span>
-              <span class="countdown-label">Days</span>
-            </div>
-  
-            <div class="countdown-card">
-              <span class="countdown-number" id="hours">
-                00
-              </span>
-              <span class="countdown-label">Hours</span>
-            </div>
-  
-            <div class="countdown-card">
-              <span class="countdown-number" id="minutes">
-                00
-              </span>
-              <span class="countdown-label">Minutes</span>
-            </div>
-  
-            <div class="countdown-card">
-              <span class="countdown-number" id="seconds">
-                00
-              </span>
-              <span class="countdown-label">Seconds</span>
-            </div>
-          </div>
-        </div>
-  
-        <p class="birthday-message" id="countdown-message">
-          Every second makes this day a little closer ♡
-        </p>
-  
-        <div class="bottom-decoration">
-          <span>Made with</span>
-          <span class="bottom-heart">♥</span>
-          <span>just for you</span>
-        </div>
-      </section>
-    </section>
+<Layout title={`${HER_NAME}'s Birthday`} header="none" showFooter={false}>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+  </Fragment>
 
-    <section id="birthday-view" hidden={initialPhase !== "birthday"}>
-      <!-- Decorative background -->
-      <div class="background-glow glow-one"></div>
-      <div class="background-glow glow-two"></div>
-  
-      <!-- Floating decorations -->
-      <div class="floating-decoration decoration-one">♡</div>
-      <div class="floating-decoration decoration-two">✦</div>
-      <div class="floating-decoration decoration-three">♡</div>
-      <div class="floating-decoration decoration-four">✧</div>
-      <div class="floating-decoration decoration-five">♡</div>
-
-      <h1 class="!tracking-wide !mb-8">Happy birthday, Elza!</h1>
-      <p class="subtitle text-center !text-xl">To the girl who makes ordinary days feel a little more beautiful.</p>
-
-      <div class="w-full flex justify-center">
-        <a href="" class="cta-gift flex gap-2 px-4 py-2 rounded-lg hover:opacity-90">Open your gift <span>♡</span></a>
+  <div class="birthday-page" data-birthday data-target={BIRTHDAY_ISO}>
+    <div class="page-inner">
+      <!-- Top bar -->
+      <div class="top-bar">
+        <svg
+          class="icon icon-filled icon-rose"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          set:html={icons.heart}
+        />
+        <span class="label">
+          {DATE_LABEL} · For {HER_NAME}
+        </span>
       </div>
-    </section>
-  </main>
 
-  <script>
-    import { getBirthdayPhase } from "../../scripts/birthday/birthday-state";
+      <main class="main">
+        <!-- STATE 1: Countdown -->
+        <section class="state-section countdown" id="section-countdown" hidden>
+          <div class="hero-copy">
+            <span class="label">Until your birthday begins</span>
+            <h1 class="display">
+              Every quiet hour brings me closer to celebrating you
+            </h1>
+            <p class="body-lg muted">
+              I put together a few of my favorite memories and a small surprise
+              waiting for midnight.
+            </p>
+          </div>
 
-    const countdownView = document.querySelector<HTMLElement>(
-      "#countdown-view"
-    );
+          <div
+            class="tiles"
+            role="timer"
+            aria-label="Time left until your birthday"
+          >
+            {countdownTiles.map((tile) => (
+              <div class="tile">
+                <span class="tile-number" id={`cd-${tile.key}`}>
+                  00
+                </span>
+                <span class="label">{tile.label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
 
-    const birthdayView = document.querySelector<HTMLElement>(
-      "#birthday-view"
-    );
+        <!-- STATE 2: Birthday morning (muncul otomatis setelah countdown selesai) -->
+        <section
+          class="state-section celebration"
+          id="section-celebration"
+          hidden
+        >
+          <div class="celebration-card">
+            <span class="pill">
+              <svg
+                class="icon icon-filled icon-rose"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                set:html={icons.sparkles}
+              />
+              <span>It is finally {DATE_LABEL}</span>
+            </span>
 
-    function renderBirthdayPhase() {
-      const isBirthday = getBirthdayPhase() === "birthday";
+            <div class="hero-copy hero-copy-narrow">
+              <h2 class="display">Happy Birthday, {HER_NAME}</h2>
+              <p class="body-lg muted">
+                The countdown is over, and today belongs entirely to you. I
+                saved something warm for us—open your gift whenever you are
+                ready.
+              </p>
+            </div>
 
-      if (!countdownView || !birthdayView) return;
+            <button
+              id="btn-open-gift"
+              type="button"
+              class="action action-primary"
+              aria-expanded="false"
+              aria-controls="gift-options-section"
+            >
+              <svg
+                class="icon icon-lg"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                set:html={icons.gift}
+              />
+              <span>Open your gift</span>
+            </button>
+          </div>
+        </section>
 
-      countdownView.hidden = isBirthday;
-      birthdayView.hidden = !isBirthday;
-    }
+        <!-- Three gift options (muncul setelah "Open your gift" diklik) -->
+        <section
+          class="gift-options"
+          id="gift-options-section"
+          aria-labelledby="gift-options-heading"
+          hidden
+        >
+          <div class="section-head">
+            <span class="label">Choose a surprise</span>
+            <h2 class="headline-lg" id="gift-options-heading">
+              Three little gifts waiting for you
+            </h2>
+          </div>
 
-    renderBirthdayPhase();
+          <div class="grid-3">
+            {giftOptions.map((option) => (
+              <button
+                type="button"
+                class="gift-card"
+                data-gift-option={option.key}
+                aria-pressed="false"
+              >
+                <span class="icon-circle">
+                  <svg
+                    class="icon icon-lg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    set:html={icons[option.icon]}
+                  />
+                </span>
+                <span class="gift-card-body">
+                  <span class="headline-sm">{option.title}</span>
+                  <span class="body-sm muted">{option.text}</span>
+                </span>
+                <span class="label label-rose gift-card-cta">{option.cta}</span>
+              </button>
+            ))}
+          </div>
+        </section>
 
-    const interval = setInterval(() => {
-      if (getBirthdayPhase() === "birthday") {
-        clearInterval(interval);
-        renderBirthdayPhase();
-      }
-    }, 1000);
-  </script>
+        <!-- Gift details -->
+        <div class="gift-details" id="gift-detail-container" hidden>
+          <!-- Letter -->
+          <section
+            class="detail"
+            id="detail-letter"
+            aria-labelledby="letter-heading"
+            hidden
+          >
+            <article class="paper">
+              <div class="paper-head">
+                <span class="label">A note on warm paper</span>
+                <h2 class="headline-lg" id="letter-heading">
+                  {letter.greeting}
+                </h2>
+              </div>
+
+              <div class="letter-body">
+                {letter.paragraphs.map((paragraph) => (
+                  <p class="body-lg ink">{paragraph}</p>
+                ))}
+              </div>
+
+              <div class="signoff">
+                <span class="headline-sm italic">{letter.signoff}</span>
+                <span class="body-md muted">{MY_NAME}</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Pictures -->
+          <section
+            class="detail"
+            id="detail-pictures"
+            aria-labelledby="gallery-heading"
+            hidden
+          >
+            <div class="section-head">
+              <span class="label">Collected moments</span>
+              <h2 class="headline-lg" id="gallery-heading">
+                A few frames I keep close
+              </h2>
+            </div>
+
+            <div class="grid-3">
+              {memories.map((memory) => (
+                <article class="memory">
+                  <div class="memory-photo">
+                    {memory.image ? (
+                      <img
+                        src={memory.image}
+                        alt={memory.alt ?? memory.title}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <svg
+                        class="icon icon-xl icon-rose photo-placeholder"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        set:html={icons.heart}
+                      />
+                    )}
+                  </div>
+                  <div class="memory-text">
+                    <h3 class="headline-sm">{memory.title}</h3>
+                    <p class="label label-plain muted">{memory.meta}</p>
+                  </div>
+                  <p class="body-sm muted memory-caption">{memory.caption}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <!-- Cake -->
+          <section
+            class="detail"
+            id="detail-cake"
+            aria-labelledby="cake-heading"
+            hidden
+          >
+            <article class="paper paper-soft paper-center">
+              <div class="hero-copy hero-copy-narrow">
+                <span class="label">Make a birthday wish</span>
+                <h2 class="headline-lg" id="cake-heading">
+                  Three candles waiting for you
+                </h2>
+              </div>
+
+              <svg
+                class="cake"
+                width="240"
+                height="200"
+                viewBox="0 0 240 200"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Illustrated birthday cake with three lit candles"
+              >
+                <ellipse
+                  cx="120"
+                  cy="176"
+                  rx="92"
+                  ry="12"
+                  fill="#FFFFFF"
+                  stroke="#F0DFD8"
+                  stroke-width="1.5"
+                ></ellipse>
+                <rect
+                  x="52"
+                  y="122"
+                  width="136"
+                  height="50"
+                  rx="14"
+                  fill="#FFFFFF"
+                  stroke="#F0DFD8"
+                  stroke-width="1.5"
+                ></rect>
+                <path
+                  d="M52 136C66 144 78 130 92 138C106 146 118 130 132 138C146 146 158 130 172 138C179 142 184 140 188 136"
+                  stroke="#E8B4BC"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                ></path>
+                <rect
+                  x="74"
+                  y="82"
+                  width="92"
+                  height="42"
+                  rx="12"
+                  fill="#FFFFFF"
+                  stroke="#F0DFD8"
+                  stroke-width="1.5"
+                ></rect>
+                <path
+                  d="M74 96C85 103 95 91 106 98C117 105 127 91 138 98C149 105 158 94 166 96"
+                  stroke="#C96A7B"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                ></path>
+
+                <rect
+                  x="92"
+                  y="52"
+                  width="8"
+                  height="30"
+                  rx="4"
+                  fill="#E8B4BC"
+                ></rect>
+                <rect
+                  x="116"
+                  y="46"
+                  width="8"
+                  height="36"
+                  rx="4"
+                  fill="#C96A7B"
+                ></rect>
+                <rect
+                  x="140"
+                  y="52"
+                  width="8"
+                  height="30"
+                  rx="4"
+                  fill="#E8B4BC"
+                ></rect>
+
+                <line
+                  x1="96"
+                  y1="47"
+                  x2="96"
+                  y2="52"
+                  stroke="#3A282C"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                ></line>
+                <line
+                  x1="120"
+                  y1="41"
+                  x2="120"
+                  y2="46"
+                  stroke="#3A282C"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                ></line>
+                <line
+                  x1="144"
+                  y1="47"
+                  x2="144"
+                  y2="52"
+                  stroke="#3A282C"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                ></line>
+
+                <g>
+                  <path
+                    class="candle-flame"
+                    d="M96 30C96 30 102 37 102 42C102 45.3 99.3 48 96 48C92.7 48 90 45.3 90 42C90 37 96 30 96 30Z"
+                    fill="#C96A7B"
+                  ></path>
+                  <path
+                    class="candle-flame"
+                    d="M120 23C120 23 126.5 31 126.5 36C126.5 39.6 123.6 42.5 120 42.5C116.4 42.5 113.5 39.6 113.5 36C113.5 31 120 23 120 23Z"
+                    fill="#C96A7B"
+                  ></path>
+                  <path
+                    class="candle-flame"
+                    d="M144 30C144 30 150 37 150 42C150 45.3 147.3 48 144 48C140.7 48 138 45.3 138 42C138 37 144 30 144 30Z"
+                    fill="#C96A7B"
+                  ></path>
+                </g>
+              </svg>
+
+              <div class="wish">
+                <div class="wish-form" id="cake-wish-form">
+                  <label class="label label-plain muted" for="cake-wish-input">
+                    Whisper a wish before you blow out the candles
+                  </label>
+                  <input
+                    id="cake-wish-input"
+                    type="text"
+                    maxlength="140"
+                    placeholder="Write your birthday wish here..."
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="wish-message" id="cake-wish-message" hidden>
+                  <span class="label label-rose">Wish sealed</span>
+                  <p class="headline-sm italic" id="cake-wish-text">
+                    May this year be gentle, bright, and full of everything you
+                    love.
+                  </p>
+                </div>
+
+                <div class="wish-actions">
+                  <button
+                    id="btn-blow-candles"
+                    type="button"
+                    class="action action-primary"
+                  >
+                    <span>Blow candles &amp; make a wish</span>
+                  </button>
+                  <button
+                    id="btn-relight-candles"
+                    type="button"
+                    class="action action-secondary"
+                    hidden
+                  >
+                    <span>Relight candles</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+
+      <!-- Quiet footer -->
+      <div class="page-footer">
+        <span class="body-sm">
+          Made with love for your birthday · {DATE_LABEL}
+        </span>
+        <span class="label">
+          {MY_NAME} &amp; {HER_NAME}
+        </span>
+      </div>
+    </div>
+  </div>
 
   <style>
     :global(body) {
       margin: 0;
-      background: #fdf5f2;
+      background: #fdf8f5;
     }
 
+    /* =========================================================
+       Design tokens (di-scope ke halaman ini supaya tidak
+       bentrok dengan variabel & Tailwind theme global project)
+       ========================================================= */
     .birthday-page {
+      --bg: #fdf8f5;
+      --ink: #3a282c;
+      --paper: #ffffff;
+      --rose: #c96a7b;
+      --on-rose: #2a1d20;
+      --blush: #e8b4bc;
+      --muted: #7d6368;
+      --line: #f0dfd8;
+      --soft: #fbf0ec;
+
+      --ff-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --ff-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      --ff-mono:
+        "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+      --ease-state: ease-out;
+      --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+
       min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--ff-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .birthday-page ::selection {
+      background: rgba(232, 180, 188, 0.4);
+    }
+
+    /* Global CSS project punya aturan untuk section/h1/h2/footer,
+       jadi semuanya di-reset eksplisit di sini. */
+    .birthday-page h1,
+    .birthday-page h2,
+    .birthday-page h3,
+    .birthday-page p {
+      margin: 0;
+    }
+
+    .birthday-page section {
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .page-inner {
       width: 100%;
-      position: relative;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* =========================================================
+       Typography
+       ========================================================= */
+    .label {
+      font-family: var(--ff-body);
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.8px;
+      font-weight: 500;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .label-plain {
+      text-transform: none;
+    }
+
+    .label-rose {
+      color: var(--rose);
+    }
+
+    .display {
+      font-family: var(--ff-display);
+      font-size: 32px;
+      line-height: 38px;
+      letter-spacing: -0.25px;
+      font-weight: 600;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .headline-lg {
+      font-family: var(--ff-display);
+      font-size: 28px;
+      line-height: 34px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .headline-sm {
+      font-family: var(--ff-display);
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .body-lg {
+      font-size: 17px;
+      line-height: 28px;
+      font-weight: 400;
+      text-wrap: pretty;
+    }
+
+    .body-md {
+      font-size: 15px;
+      line-height: 24px;
+      font-weight: 400;
+    }
+
+    .body-sm {
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      text-wrap: pretty;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .ink {
+      color: var(--ink);
+    }
+
+    .italic {
+      font-style: italic;
+    }
+
+    @media (min-width: 768px) {
+      .birthday-page {
+        padding-block: 48px;
+      }
+
+      .display {
+        font-size: 52px;
+        line-height: 58px;
+        letter-spacing: -0.5px;
+      }
+
+      .headline-lg {
+        font-size: 36px;
+        line-height: 44px;
+        letter-spacing: -0.25px;
+      }
+    }
+
+    /* =========================================================
+       Icons
+       ========================================================= */
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-lg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .icon-xl {
+      width: 40px;
+      height: 40px;
+    }
+
+    .icon-filled {
+      fill: currentColor;
+    }
+
+    .icon-rose {
+      color: var(--rose);
+    }
+
+    /* =========================================================
+       Top bar
+       ========================================================= */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* =========================================================
+       Sections that switch by time (countdown <-> birthday)
+       ========================================================= */
+    .state-section {
+      animation: surfaceEnter 350ms var(--ease-enter) both;
+    }
+
+    @keyframes surfaceEnter {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      max-width: 672px;
+      text-align: center;
+    }
+
+    .hero-copy-narrow {
+      max-width: 576px;
+    }
+
+    .hero-copy .body-lg {
+      max-width: 65ch;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 672px;
+      padding-top: 8px;
+    }
+
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 24px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .tile-number {
+      font-family: var(--ff-mono);
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    @media (min-width: 768px) {
+      .tiles {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .tile-number {
+        font-size: 44px;
+        line-height: 52px;
+      }
+    }
+
+    /* Celebration */
+    .celebration {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .celebration-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 32px;
+      text-align: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+
+    @media (min-width: 768px) {
+      .celebration-card {
+        padding: 48px;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 16px;
+      border-radius: 9999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.8px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* =========================================================
+       Buttons
+       ========================================================= */
+    .action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 9999px;
+      font-family: var(--ff-body);
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        transform 180ms var(--ease-state),
+        opacity 180ms var(--ease-state),
+        background-color 180ms var(--ease-state);
+    }
+
+    .action:focus-visible,
+    .gift-card:focus-visible {
+      outline: 2px solid var(--rose);
+      outline-offset: 2px;
+    }
+
+    .action-primary {
+      padding: 16px 32px;
+      background: var(--rose);
+      color: var(--on-rose);
+    }
+
+    .action-primary:hover {
+      opacity: 0.9;
+    }
+
+    .action-primary:active {
+      transform: scale(0.95);
+    }
+
+    .action-secondary {
+      padding: 8px 24px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .action-secondary:hover {
+      background: var(--bg);
+    }
+
+    /* =========================================================
+       Gift options
+       ========================================================= */
+    .gift-options {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-top: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gift-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      height: 100%;
+      padding: 32px;
+      text-align: center;
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      cursor: pointer;
+      transition:
+        background-color 180ms var(--ease-state),
+        border-color 180ms var(--ease-state);
+    }
+
+    .gift-card:hover,
+    .gift-card[aria-pressed="true"] {
+      background: var(--soft);
+    }
+
+    .gift-card[aria-pressed="true"] {
+      border-color: var(--rose);
+    }
+
+    .gift-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gift-card-cta {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .icon-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      color: var(--rose);
+    }
+
+    /* =========================================================
+       Gift details
+       ========================================================= */
+    .gift-details {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .detail {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      animation: surfaceEnter 350ms var(--ease-enter) both;
+    }
+
+    .paper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+
+    .paper-soft {
+      background: var(--soft);
+      box-shadow: none;
+    }
+
+    .paper-center {
+      align-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .paper {
+        padding: 48px;
+      }
+    }
+
+    .paper-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .letter-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 65ch;
+    }
+
+    .signoff {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 8px;
+    }
+
+    /* Memories */
+    .memory {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: 100%;
+      padding: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    }
+
+    .memory-photo {
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      isolation: isolate;
-      padding: 40px 20px;
-      box-sizing: border-box;
-
-      background:
-        radial-gradient(
-          circle at 15% 20%,
-          rgba(255, 208, 205, 0.65),
-          transparent 35%
-        ),
-        radial-gradient(
-          circle at 85% 80%,
-          rgba(244, 194, 191, 0.5),
-          transparent 35%
-        ),
-        linear-gradient(135deg, #fff8f5, #fcebe9, #fff4ef);
-
-      background-size: 200% 200%;
-      animation: backgroundMove 12s ease infinite;
-    }
-
-    .birthday-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 680px;
-      text-align: center;
-      animation: contentAppear 1.2s ease both;
-    }
-
-    /* Background glow */
-
-    .background-glow {
-      position: absolute;
-      width: 350px;
-      height: 350px;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.45;
-      z-index: -1;
-      animation: glowMove 8s ease-in-out infinite alternate;
-    }
-
-    .glow-one {
-      background: #f4b8ba;
-      top: -100px;
-      left: -100px;
-    }
-
-    .glow-two {
-      background: #eac4cb;
-      bottom: -120px;
-      right: -100px;
-      animation-delay: 2s;
-    }
-
-    /* Top label */
-
-    .top-label {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      color: #b77e83;
-      font-size: 10px;
-      letter-spacing: 4px;
-      font-weight: 600;
-      margin-bottom: 35px;
-    }
-
-    .label-line {
-      width: 25px;
-      height: 1px;
-      background: #d9a4a6;
-    }
-
-    .heart-icon {
-      color: #cb8e94;
-      font-size: 35px;
-      margin-bottom: 12px;
-      animation: heartbeat 2s ease-in-out infinite;
-    }
-
-    /* Heading */
-
-    h1 {
-      color: #65474b;
-      font-family: Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(38px, 7vw, 68px);
-      line-height: 1.15;
-      margin: 0;
-      letter-spacing: -2px;
-    }
-
-    h1 span {
-      display: block;
-      color: #c17e85;
-      font-style: italic;
-      margin-top: 5px;
-    }
-
-    .subtitle {
-      color: #a98586;
-      font-family: Georgia, serif;
-      font-size: 15px;
-      font-style: italic;
-      line-height: 1.7;
-      margin: 22px auto 45px;
-      max-width: 420px;
-    }
-
-    /* Countdown */
-
-    .countdown-wrapper {
-      padding: 28px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      background: rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
-      border-radius: 24px;
-      box-shadow:
-        0 15px 45px rgba(170, 112, 119, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
-
-    .countdown-heading {
-      color: #b47c81;
-      font-size: 10px;
-      letter-spacing: 4px;
-      font-weight: 600;
-      margin: 0 0 25px;
-    }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .countdown-card {
-      min-width: 0;
-      padding: 24px 8px;
+      aspect-ratio: 4 / 3;
+      background: var(--soft);
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 8px 20px rgba(160, 100, 110, 0.06);
-      transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease,
-        background 0.35s ease;
     }
 
-    .countdown-card:hover {
-      transform: translateY(-7px);
-      background: #fff;
-      box-shadow: 0 15px 30px rgba(160, 100, 110, 0.13);
+    .memory-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
-    .countdown-number {
-      display: block;
-      color: #a96670;
-      font-family: Georgia, serif;
-      font-size: clamp(30px, 6vw, 54px);
-      font-weight: 400;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
+    .photo-placeholder {
+      opacity: 0.5;
     }
 
-    .countdown-number.tick {
-      animation: numberTick 0.45s ease;
-    }
-
-    .countdown-label {
-      display: block;
-      color: #bd9295;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-top: 12px;
-    }
-
-    /* Is Birthday */
-    .cta-gift {
-      background-color: #65474b;
-      color: #ffffff;
-      font-family: 'Georgia', serif;
-    }
-
-    /* Footer */
-
-    .birthday-message {
-      color: #a98586;
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-size: 14px;
-      margin-top: 35px;
-      animation: softPulse 3s ease-in-out infinite;
-    }
-
-    .bottom-decoration {
+    .memory-text {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+      padding-inline: 4px;
+    }
+
+    .memory-caption {
+      margin-top: auto;
+      padding: 0 4px 4px;
+    }
+
+    /* Cake */
+    .cake {
+      display: block;
+      margin-block: 8px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .candle-flame {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameFlicker 1.2s ease-in-out infinite;
+    }
+
+    .candle-flame.is-out {
+      animation: none;
+      opacity: 0;
+      transform: scaleY(0.2);
+      transition:
+        opacity 350ms ease-out,
+        transform 350ms ease-out;
+    }
+
+    @keyframes flameFlicker {
+      0%,
+      100% {
+        transform: scaleY(1) scaleX(1);
+        opacity: 0.95;
+      }
+      50% {
+        transform: scaleY(1.08) scaleX(0.94);
+        opacity: 1;
+      }
+    }
+
+    .wish {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 7px;
-      color: #bd9295;
-      font-size: 11px;
-      letter-spacing: 1px;
-      margin-top: 65px;
+      gap: 16px;
+      width: 100%;
+      max-width: 448px;
     }
 
-    .bottom-heart {
-      color: #cc858c;
-      animation: heartbeat 1.5s ease-in-out infinite;
+    .wish-form {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+      text-align: left;
     }
 
-    /* Floating decorations */
-
-    .floating-decoration {
-      position: absolute;
-      color: rgba(194, 126, 135, 0.4);
-      pointer-events: none;
-      animation: float 6s ease-in-out infinite;
+    .wish-form label {
+      padding-inline: 4px;
     }
 
-    .decoration-one {
-      top: 15%;
-      left: 12%;
-      font-size: 35px;
+    .wish-form input {
+      width: 100%;
+      padding: 16px 24px;
+      font-family: var(--ff-body);
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
     }
 
-    .decoration-two {
-      top: 25%;
-      right: 15%;
-      font-size: 25px;
-      animation-delay: 1s;
+    .wish-form input::placeholder {
+      color: rgba(125, 99, 104, 0.7);
     }
 
-    .decoration-three {
-      bottom: 20%;
-      left: 18%;
-      font-size: 27px;
-      animation-delay: 2s;
+    .wish-form input:focus {
+      outline: none;
+      border-color: var(--rose);
+      box-shadow: 0 0 0 1px var(--rose);
     }
 
-    .decoration-four {
-      bottom: 25%;
-      right: 12%;
-      font-size: 32px;
-      animation-delay: 3s;
+    .wish-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      padding: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      overflow-wrap: anywhere;
     }
 
-    .decoration-five {
-      top: 65%;
-      right: 25%;
-      font-size: 18px;
-      animation-delay: 1.5s;
+    .wish-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 4px;
     }
 
-    /* Animations */
-
-    @keyframes backgroundMove {
-      0%,
-      100% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
+    /* =========================================================
+       Footer
+       ========================================================= */
+    .page-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
     }
 
-    @keyframes contentAppear {
-      from {
-        opacity: 0;
-        transform: translateY(25px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes float {
-      0%,
-      100% {
-        transform: translateY(0) rotate(-8deg);
-      }
-      50% {
-        transform: translateY(-25px) rotate(8deg);
-      }
-    }
-
-    @keyframes heartbeat {
-      0%,
-      100% {
-        transform: scale(1);
-      }
-      15% {
-        transform: scale(1.2);
-      }
-      30% {
-        transform: scale(1);
-      }
-      45% {
-        transform: scale(1.15);
-      }
-    }
-
-    @keyframes numberTick {
-      0% {
-        opacity: 0.4;
-        transform: translateY(-8px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes softPulse {
-      0%,
-      100% {
-        opacity: 0.7;
-      }
-      50% {
-        opacity: 1;
-      }
-    }
-
-    @keyframes glowMove {
-      from {
-        transform: translate(0, 0);
-      }
-      to {
-        transform: translate(50px, 30px);
-      }
-    }
-
-    /* Mobile responsive */
-
-    @media (max-width: 480px) {
-      .birthday-page {
-        padding: 35px 16px;
-      }
-
-      .top-label {
-        font-size: 8px;
-        letter-spacing: 2px;
-      }
-
-      .subtitle {
-        font-size: 13px;
-        margin-bottom: 35px;
-      }
-
-      .countdown-wrapper {
-        padding: 18px 12px;
-        border-radius: 20px;
-      }
-
-      .countdown-grid {
-        gap: 7px;
-      }
-
-      .countdown-card {
-        padding: 20px 3px;
-        border-radius: 12px;
-      }
-
-      .countdown-label {
-        font-size: 8px;
-        letter-spacing: 1px;
-      }
-
-      .bottom-decoration {
-        margin-top: 45px;
-      }
-
-      .decoration-one {
-        left: 5%;
-      }
-
-      .decoration-two {
-        right: 5%;
-      }
-    }
-
-    /* Accessibility */
-
+    /* =========================================================
+       Accessibility
+       ========================================================= */
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+      .candle-flame {
+        animation: none;
+      }
+
+      .state-section,
+      .detail {
+        animation: none;
+      }
+
+      .action,
+      .gift-card {
+        transition: none;
       }
     }
   </style>
 
   <script>
-    const targetDate = new Date("2026-12-22T00:00:00+07:00").getTime();
+    const root = document.querySelector<HTMLElement>("[data-birthday]");
 
-    const elements = {
-      days: document.querySelector("#days"),
-      hours: document.querySelector("#hours"),
-      minutes: document.querySelector("#minutes"),
-      seconds: document.querySelector("#seconds"),
-      message: document.querySelector("#countdown-message"),
-    };
-
-    const numberElements = [
-      elements.days,
-      elements.hours,
-      elements.minutes,
-      elements.seconds,
-    ];
-
-    let countdownInterval: ReturnType<typeof setInterval> | undefined;
-
-    function updateNumber(element: Element | null, value: number) {
-      if (!element) return;
-
-      const formattedValue = String(value).padStart(2, "0");
-
-      if (element.textContent !== formattedValue) {
-        element.textContent = formattedValue;
-
-        element.classList.remove("tick");
-
-        // Restart animation
-        void (element as HTMLElement).offsetWidth;
-
-        element.classList.add("tick");
-      }
+    if (root) {
+      init(root);
     }
 
-    function updateCountdown() {
-      const distance = targetDate - Date.now();
+    function init(root: HTMLElement) {
+      const targetTime = new Date(root.dataset.target ?? "").getTime();
 
-      if (distance <= 0) {
-        numberElements.forEach((element) => {
-          if (element) element.textContent = "00";
+      // Hanya aktif saat `astro dev`; dibuang otomatis di build production.
+      // Buka /elza-birthday?preview=celebrate untuk melihat tampilan Birthday morning.
+      const previewCelebration =
+        import.meta.env.DEV &&
+        new URLSearchParams(location.search).get("preview") === "celebrate";
+
+      const $ = <T extends HTMLElement>(selector: string) =>
+        root.querySelector<T>(selector);
+
+      const sectionCountdown = $("#section-countdown");
+      const sectionCelebration = $("#section-celebration");
+      const giftOptionsSection = $("#gift-options-section");
+      const giftDetailContainer = $("#gift-detail-container");
+      const btnOpenGift = $("#btn-open-gift");
+
+      const countdownEls = {
+        days: $("#cd-days"),
+        hours: $("#cd-hours"),
+        minutes: $("#cd-minutes"),
+        seconds: $("#cd-seconds"),
+      };
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+      const scrollTo = (el: HTMLElement | null) =>
+        el?.scrollIntoView({
+          behavior: reduceMotion.matches ? "auto" : "smooth",
+          block: "start",
         });
 
-        if (elements.message) {
-          elements.message.textContent =
-            "Happy Birthday, Elza! May your day be as beautiful as you are. ♡";
-        }
+      /* ---------- Countdown -> Birthday morning ---------- */
 
-        if (countdownInterval) {
-          clearInterval(countdownInterval);
-        }
+      type Phase = "countdown" | "celebration";
+      let phase: Phase | null = null;
+      let timer: ReturnType<typeof setInterval> | undefined;
 
-        return;
+      const pad = (n: number) => String(n).padStart(2, "0");
+
+      function showPhase(next: Phase) {
+        if (phase === next) return;
+        phase = next;
+
+        if (sectionCountdown) sectionCountdown.hidden = next !== "countdown";
+        if (sectionCelebration)
+          sectionCelebration.hidden = next !== "celebration";
+
+        // Gift sections hanya relevan setelah birthday morning tampil.
+        if (next === "countdown") {
+          if (giftOptionsSection) giftOptionsSection.hidden = true;
+          if (giftDetailContainer) giftDetailContainer.hidden = true;
+        }
       }
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      function tick() {
+        const remaining = targetTime - Date.now();
 
-      const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
-      );
+        if (previewCelebration || remaining <= 0) {
+          showPhase("celebration");
+          if (timer) clearInterval(timer);
+          return;
+        }
 
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        showPhase("countdown");
 
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        const total = Math.floor(remaining / 1000);
+        const values = {
+          days: Math.floor(total / 86400),
+          hours: Math.floor((total % 86400) / 3600),
+          minutes: Math.floor((total % 3600) / 60),
+          seconds: total % 60,
+        };
 
-      updateNumber(elements.days, days);
-      updateNumber(elements.hours, hours);
-      updateNumber(elements.minutes, minutes);
-      updateNumber(elements.seconds, seconds);
-    }
+        (Object.keys(values) as (keyof typeof values)[]).forEach((key) => {
+          const el = countdownEls[key];
+          if (el) el.textContent = pad(values[key]);
+        });
+      }
 
-    updateCountdown();
+      tick();
+      if (phase === "countdown") {
+        timer = setInterval(tick, 1000);
+      }
 
-    if (Date.now() < targetDate) {
-      countdownInterval = setInterval(updateCountdown, 1000);
+      /* ---------- Open gift -> choose option ---------- */
+
+      btnOpenGift?.addEventListener("click", () => {
+        if (!giftOptionsSection) return;
+        giftOptionsSection.hidden = false;
+        btnOpenGift.setAttribute("aria-expanded", "true");
+        scrollTo(giftOptionsSection);
+      });
+
+      const optionButtons =
+        root.querySelectorAll<HTMLButtonElement>("[data-gift-option]");
+      const detailSections: Record<string, HTMLElement | null> = {
+        letter: $("#detail-letter"),
+        pictures: $("#detail-pictures"),
+        cake: $("#detail-cake"),
+      };
+
+      optionButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const selected = button.dataset.giftOption;
+
+          optionButtons.forEach((other) => {
+            other.setAttribute("aria-pressed", String(other === button));
+          });
+
+          Object.entries(detailSections).forEach(([key, section]) => {
+            if (section) section.hidden = key !== selected;
+          });
+
+          if (giftDetailContainer) {
+            giftDetailContainer.hidden = false;
+            scrollTo(giftDetailContainer);
+          }
+        });
+      });
+
+      /* ---------- Cake: blow candles & make a wish ---------- */
+
+      const btnBlow = $("#btn-blow-candles");
+      const btnRelight = $("#btn-relight-candles");
+      const wishForm = $("#cake-wish-form");
+      const wishInput = $<HTMLInputElement>("#cake-wish-input");
+      const wishMessage = $("#cake-wish-message");
+      const wishText = $("#cake-wish-text");
+      const flames = root.querySelectorAll(".candle-flame");
+      const defaultWish =
+        "May this year be gentle, bright, and full of everything you love.";
+
+      function makeWish() {
+        flames.forEach((flame) => flame.classList.add("is-out"));
+
+        const entered = wishInput?.value.trim() ?? "";
+        if (wishText) {
+          wishText.textContent = entered
+            ? `\u201C${entered}\u201D`
+            : defaultWish;
+        }
+
+        if (wishForm) wishForm.hidden = true;
+        if (btnBlow) btnBlow.hidden = true;
+        if (btnRelight) btnRelight.hidden = false;
+        if (wishMessage) wishMessage.hidden = false;
+      }
+
+      btnBlow?.addEventListener("click", makeWish);
+
+      wishInput?.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          makeWish();
+        }
+      });
+
+      btnRelight?.addEventListener("click", () => {
+        flames.forEach((flame) => flame.classList.remove("is-out"));
+        if (wishForm) wishForm.hidden = false;
+        if (btnRelight) btnRelight.hidden = true;
+        if (btnBlow) btnBlow.hidden = false;
+        if (wishMessage) wishMessage.hidden = true;
+        if (wishInput) wishInput.value = "";
+      });
     }
   </script>
 </Layout>
