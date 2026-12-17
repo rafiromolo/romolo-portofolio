@@ -62,11 +62,30 @@ const brands = [...new Set(dummyOrders.map((item) => item.brand))];
             </tbody>
           </table>
         </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p id="paginationInfo" class="text-sm text-gray-500"></p>
+
+          <div class="flex gap-2">
+            <button id="prevPage" class="rounded-lg border px-3 py-2 text-sm disabled:opacity-40">
+              Previous
+            </button>
+
+            <span id="pageInfo" class="px-3 py-2 text-sm"></span>
+
+            <button id="nextPage" class="rounded-lg border px-3 py-2 text-sm disabled:opacity-40">
+              Next
+            </button>
+          </div>
+        </div>
     </div>
   </section>
 </Layout>
 
-<script is:inline src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js">
+import { table } from "node:console";
+
+</script>
 
 <script
   define:vars={{ orders: dummyOrders }}
@@ -107,41 +126,95 @@ const brands = [...new Set(dummyOrders.map((item) => item.brand))];
         ${escapeHTML(status)}
       </span>
     `;
+  }
 
-    // Prevent HTML injection when rendering dummy/API values
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, (char) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;",
-      })[char]);
+  // Prevent HTML injection when rendering dummy/API values
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;",
+    })[char]);
+  }
+
+  // Sorting
+  function sortOrders() {
+    filteredOrders.sort((a, b) => {
+      const valueA = a[sortKey];
+      const valueB = b[sortKey];
+
+      let result;
+
+      if (
+        typeof valueA === "number" &&
+        typeof valueB === "number"
+      ) {
+        result = valueA - valueB;
+      } else {
+        result = String(valueA ?? "").localeCompare(
+          String(valueB ?? ""),
+          undefined,
+          { numeric: true, sensitivity: "base" }
+        );
+      }
+
+      return sortDirection === "asc" ? result : -result;
+    });
+  }
+
+  function renderTable() {
+    sortOrders();
+
+    const total = filteredOrders.length;
+    const totalPages = Math.ceil(total / pageSize);
+
+    if (totalPages > 0 && currentPage > totalPages) {
+      currentPage = totalPages;
     }
 
-    // Sorting
-    function sortOrders() {
-      filteredOrders.sort((a, b) => {
-        const valueA = a[sortKey];
-        const valueB = b[sortKey];
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = Math.min(startIndex + pageSize, total);
 
-        let result;
+    const pageOrders = filteredOrders.slice(startIndex, endIndex);
 
-        if (
-          typeof valueA === "number" &&
-          typeof valueB === "number"
-        ) {
-          result = valueA - valueB;
-        } else {
-          result = String(valueA ?? "").localeCompare(
-            String(valueB ?? ""),
-            undefined,
-            { numeric: true, sensitivity: "base" }
-          );
-        }
-
-        return sortDirection === "asc" ? result : -result;
-      });
+    if (pageOrders.length === 0) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="8" class="px-4 py-8 text-center text-gray-500">
+            No orders found.
+          </td>
+        </tr>
+      `;
+    } else {
+      tableBody.innerHTML = pageOrders.map((order) => `
+        <tr class="border-t hover:bg-gray-50">
+          ${columns.map(([key]) => `
+            <td class="whitespace-nowrap px-4 py-3">
+              ${
+                key === "status"
+                  ? getStatusBadge(order.status)
+                  : escapeHTML(order[key])
+              }
+            </td>
+          `).join("")}
+        </tr>
+      `).join("");
     }
+
+    document.getElementById("paginationInfo").textContent = 
+      total === 0
+        ? "Showing 0 orders"
+        : `Showing ${startIndex + 1}-${endIndex} of ${total} orders`;
+    
+    document.getElementById("pageInfo").textContent =
+      `${totalPages === 0 ? 0 : currentPage} / ${totalPages}`;
+    
+    document.getElementById("prevPage").disabled =
+      currentPage <= 1;
+
+    document.getElementById("nextPage").disabled =
+      currentPage >= totalPages;
   }
 </script>
