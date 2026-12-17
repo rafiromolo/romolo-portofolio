@@ -1,85 +1,140 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { getBirthdayPhase } from "../../scripts/birthday/birthday-state";
+
+const initialPhase = getBirthdayPhase();
 ---
 
 <Layout title="Elza's Birthday" header="none" showFooter={false}>
   <main class="birthday-page">
-    <!-- Decorative background -->
-    <div class="background-glow glow-one"></div>
-    <div class="background-glow glow-two"></div>
-
-    <!-- Floating decorations -->
-    <div class="floating-decoration decoration-one">♡</div>
-    <div class="floating-decoration decoration-two">✦</div>
-    <div class="floating-decoration decoration-three">♡</div>
-    <div class="floating-decoration decoration-four">✧</div>
-    <div class="floating-decoration decoration-five">♡</div>
-
-    <!-- Main content -->
-    <section class="birthday-content">
-      <div class="top-label">
-        <span class="label-line"></span>
-        <span>SOMETHING SPECIAL IS ON ITS WAY</span>
-        <span class="label-line"></span>
-      </div>
-
-      <div class="heart-icon">♡</div>
-
-      <h1>
-        Something Beautiful
-        <span>Is Coming.</span>
-      </h1>
-
-      <p class="subtitle">
-        A special day is getting closer, and someone deserves all the happiness
-        in the world.
-      </p>
-
-      <div class="countdown-wrapper">
-        <p class="countdown-heading">UNTIL YOUR SPECIAL DAY</p>
-
-        <div class="countdown-grid">
-          <div class="countdown-card">
-            <span class="countdown-number" id="days">
-              00
-            </span>
-            <span class="countdown-label">Days</span>
-          </div>
-
-          <div class="countdown-card">
-            <span class="countdown-number" id="hours">
-              00
-            </span>
-            <span class="countdown-label">Hours</span>
-          </div>
-
-          <div class="countdown-card">
-            <span class="countdown-number" id="minutes">
-              00
-            </span>
-            <span class="countdown-label">Minutes</span>
-          </div>
-
-          <div class="countdown-card">
-            <span class="countdown-number" id="seconds">
-              00
-            </span>
-            <span class="countdown-label">Seconds</span>
+    <section id="countdown-view" hidden={initialPhase !== "countdown"}>
+      <!-- Decorative background -->
+      <div class="background-glow glow-one"></div>
+      <div class="background-glow glow-two"></div>
+  
+      <!-- Floating decorations -->
+      <div class="floating-decoration decoration-one">♡</div>
+      <div class="floating-decoration decoration-two">✦</div>
+      <div class="floating-decoration decoration-three">♡</div>
+      <div class="floating-decoration decoration-four">✧</div>
+      <div class="floating-decoration decoration-five">♡</div>
+  
+      <!-- Main content -->
+      <section class="birthday-content">
+        <div class="top-label">
+          <span class="label-line"></span>
+          <span>SOMETHING SPECIAL IS ON ITS WAY</span>
+          <span class="label-line"></span>
+        </div>
+  
+        <div class="heart-icon">♡</div>
+  
+        <h1>
+          Something Beautiful
+          <span>Is Coming.</span>
+        </h1>
+  
+        <p class="subtitle">
+          A special day is getting closer, and someone deserves all the happiness
+          in the world.
+        </p>
+  
+        <div class="countdown-wrapper">
+          <p class="countdown-heading">UNTIL YOUR SPECIAL DAY</p>
+  
+          <div class="countdown-grid">
+            <div class="countdown-card">
+              <span class="countdown-number" id="days">
+                00
+              </span>
+              <span class="countdown-label">Days</span>
+            </div>
+  
+            <div class="countdown-card">
+              <span class="countdown-number" id="hours">
+                00
+              </span>
+              <span class="countdown-label">Hours</span>
+            </div>
+  
+            <div class="countdown-card">
+              <span class="countdown-number" id="minutes">
+                00
+              </span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+  
+            <div class="countdown-card">
+              <span class="countdown-number" id="seconds">
+                00
+              </span>
+              <span class="countdown-label">Seconds</span>
+            </div>
           </div>
         </div>
-      </div>
+  
+        <p class="birthday-message" id="countdown-message">
+          Every second makes this day a little closer ♡
+        </p>
+  
+        <div class="bottom-decoration">
+          <span>Made with</span>
+          <span class="bottom-heart">♥</span>
+          <span>just for you</span>
+        </div>
+      </section>
+    </section>
 
-      <p class="birthday-message" id="countdown-message">
-        Every second makes this day a little closer ♡
-      </p>
+    <section id="birthday-view" hidden={initialPhase !== "birthday"}>
+      <!-- Decorative background -->
+      <div class="background-glow glow-one"></div>
+      <div class="background-glow glow-two"></div>
+  
+      <!-- Floating decorations -->
+      <div class="floating-decoration decoration-one">♡</div>
+      <div class="floating-decoration decoration-two">✦</div>
+      <div class="floating-decoration decoration-three">♡</div>
+      <div class="floating-decoration decoration-four">✧</div>
+      <div class="floating-decoration decoration-five">♡</div>
 
-      <div class="bottom-decoration">
-        <span>Made with</span>
-        <span class="bottom-heart">♥</span>
-        <span>just for you</span>
+      <h1 class="!tracking-wide !mb-8">Happy birthday, Elza!</h1>
+      <p class="subtitle text-center !text-xl">To the girl who makes ordinary days feel a little more beautiful.</p>
+
+      <div class="w-full flex justify-center">
+        <a href="" class="cta-gift flex gap-2 px-4 py-2 rounded-lg hover:opacity-90">Open your gift <span>♡</span></a>
       </div>
     </section>
   </main>
+
+  <script>
+    import { getBirthdayPhase } from "../../scripts/birthday/birthday-state";
+
+    const countdownView = document.querySelector<HTMLElement>(
+      "#countdown-view"
+    );
+
+    const birthdayView = document.querySelector<HTMLElement>(
+      "#birthday-view"
+    );
+
+    function renderBirthdayPhase() {
+      const isBirthday = getBirthdayPhase() === "birthday";
+
+      if (!countdownView || !birthdayView) return;
+
+      countdownView.hidden = isBirthday;
+      birthdayView.hidden = !isBirthday;
+    }
+
+    renderBirthdayPhase();
+
+    const interval = setInterval(() => {
+      if (getBirthdayPhase() === "birthday") {
+        clearInterval(interval);
+        renderBirthdayPhase();
+      }
+    }, 1000);
+  </script>
 
   <style>
     :global(body) {
@@ -275,6 +330,13 @@ import Layout from "../../layouts/Layout.astro";
       letter-spacing: 2px;
       text-transform: uppercase;
       margin-top: 12px;
+    }
+
+    /* Is Birthday */
+    .cta-gift {
+      background-color: #65474b;
+      color: #ffffff;
+      font-family: 'Georgia', serif;
     }
 
     /* Footer */
