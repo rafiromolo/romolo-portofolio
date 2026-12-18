@@ -1,264 +1,31 @@
----
-import type { GetStaticPaths } from "astro";
-import { getAllProjects } from "../../lib/sanity";
+<section id="hero" class="max-w-6xl mx-auto px-6 md:px-8 lg:px-16 pt-16 pb-16 md:pt-24 md:pb-24">
+  <div class="max-w-3xl flex flex-col gap-6">
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="font-meta text-meta-sm uppercase tracking-wider text-text-secondary">
+        Web Developer — Frontend &amp; Backend
+      </span>
+      <span class="text-text-secondary">·</span>
+      <span class="font-meta text-meta-sm text-text-secondary">
+        Bekasi, Indonesia
+      </span>
+    </div>
 
-const project = await getAllProjects();
+    <h1 class="font-h1 text-h1-mobile md:text-h1 text-text text-balance">
+      Building clean, content-driven web experiences from interface to API.
+    </h1>
 
-const currentYear = new Date().getFullYear();
-const duration = currentYear - 2024; // next: change hardcoded '2024' into dynamic data
----
+    <p class="font-body text-body-lg text-text-secondary max-w-2xl text-pretty">
+      I&#39;m Rafi Romolo, a full-stack web developer focused on type-safe architecture, accessible interfaces, and maintainable systems powered by JavaScript.
+    </p>
 
-<div id="container">
-  <main>
-    <section id="hero">
-      <div class="blob blob-1"></div>
-      <div class="blob blob-2"></div>
+    <div class="flex flex-wrap items-center gap-4 pt-2">
+      <a href="" class="inline-flex items-center justify-center bg-accent text-on-accent hover:bg-accent-hover rounded-sm px-6 py-3 font-button text-button-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
+        <span>Explore My Work</span>
+      </a>
 
-      <div class="content">
-        <span class="greeting"><span class="wave">👋</span> Halo, Dunia!</span>
-        <h1>Rafi Romolo,<br /><span class="highlight">Web Developer</span></h1>
-        <p class="role">Membangun web yang simpel, cepat, dan enak dipakai</p>
-        <p class="bio">
-          Web Developer — Frontend & Backend. Berbasis di Bekasi, Indonesia.
-          Saya membangun produk digital yang nyaman dipakai: clean, intuitif,
-          dan fungsional.
-        </p>
-
-        <div class="cta-row">
-          <a href="#project" class="btn-primary">Lihat Project Saya →</a>
-          <a href="#kontak" class="btn-secondary">Hubungi Saya</a>
-        </div>
-
-        <div class="stats">
-          <div>
-            <div class="stat-num">{project.length}</div>
-            <div class="stat-label">Project Selesai</div>
-          </div>
-          <div>
-            <div class="stat-num">{duration}</div>
-            <div class="stat-label">Klien Puas</div>
-          </div>
-          <div>
-            <div class="stat-num">{duration}</div>
-            <div class="stat-label">Tahun Pengalaman</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="photo-wrap">
-        <div class="photo-blob-bg"></div>
-        <div class="photo-frame">
-          <img src="assets/img/hero.png" alt="Foto profil dummy" />
-        </div>
-        <div class="badge-available">
-          <span class="dot"></span>
-          Available for work
-        </div>
-      </div>
-    </section>
-  </main>
-</div>
-
-<style>
-  .greeting {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: "Inter", sans-serif;
-    font-weight: 600;
-    font-size: 1rem;
-    color: var(--grad-2);
-    background: linear-gradient(
-      90deg,
-      rgba(124, 58, 237, 0.1),
-      rgba(236, 72, 153, 0.1)
-    );
-    padding: 0.4rem 1rem;
-    border-radius: 999px;
-    margin-bottom: 1.5rem;
-  }
-
-  .wave {
-    display: inline-block;
-    animation: wave 1.8s infinite;
-    transform-origin: 70% 70%;
-  }
-
-  @keyframes wave {
-    0%,
-    60%,
-    100% {
-      transform: rotate(0deg);
-    }
-    10% {
-      transform: rotate(14deg);
-    }
-    20% {
-      transform: rotate(-8deg);
-    }
-    30% {
-      transform: rotate(14deg);
-    }
-    40% {
-      transform: rotate(-4deg);
-    }
-    50% {
-      transform: rotate(10deg);
-    }
-  }
-
-  .highlight {
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .role {
-    font-family: "Sora", sans-serif;
-    font-weight: 600;
-    font-size: 1.25rem;
-    color: var(--color-muted);
-    margin: 0 0 1.25rem;
-  }
-
-  .bio {
-    font-size: 1.05rem;
-    color: var(--color-muted);
-    max-width: 46ch;
-    margin: 0 0 2rem;
-  }
-
-  .stats {
-    display: flex;
-    gap: 2rem;
-  }
-
-  .stat-num {
-    font-family: "Sora", sans-serif;
-    font-weight: 700;
-    font-size: 1.6rem;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .stat-label {
-    font-size: 0.85rem;
-    color: var(--color-muted);
-  }
-
-  .photo-wrap {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .photo-blob-bg {
-    position: absolute;
-    width: 340px;
-    height: 340px;
-    background: var(--gradient);
-    border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
-    animation: morph 8s ease-in-out infinite;
-    z-index: 0;
-  }
-
-  @keyframes morph {
-    0%,
-    100% {
-      border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%;
-    }
-    50% {
-      border-radius: 58% 42% 35% 65% / 55% 60% 40% 45%;
-    }
-  }
-
-  .photo-frame {
-    position: relative;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 6px solid var(--color-bg);
-    box-shadow: 0 20px 45px -15px rgba(124, 58, 237, 0.4);
-    z-index: 1;
-  }
-
-  .photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .badge-available {
-    position: absolute;
-    bottom: 18px;
-    right: 20%;
-    background: white;
-    border-radius: 999px;
-    padding: 0.5rem 1rem 0.5rem 0.6rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.85rem;
-    font-weight: 600;
-    box-shadow: 0 10px 25px -10px rgba(30, 27, 46, 0.25);
-    z-index: 2;
-  }
-
-  .dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
-  }
-
-  @media (max-width: 480px) {
-    #hero {
-      padding: 3rem 1.25rem 2.5rem;
-      display: flex;
-      flex-direction: column;
-    }
-    #hero .photo-frame {
-      width: 220px;
-      height: 220px;
-      border-width: 4px;
-    }
-    #hero .photo-blob-bg {
-      width: 250px;
-      height: 250px;
-    }
-    #hero .blob-1 {
-      width: 220px;
-      height: 220px;
-    }
-    #hero .blob-2 {
-      width: 180px;
-      height: 180px;
-    }
-    #hero .cta-row {
-      display: flex;
-      flex-direction: row;
-      /* align-items: stretch; */
-      gap: 0.75rem;
-    }
-    #hero .stats {
-      gap: 1.25rem 1.75rem;
-    }
-    #hero .badge-available {
-      font-size: 0.75rem;
-      padding: 0.4rem 0.8rem 0.4rem 0.5rem;
-      bottom: 8px;
-    }
-    .badge-available {
-      bottom: 16px;
-      right: 10%;
-    }
-  }
-</style>
+      <a href="" class="inline-flex items-center justify-center bg-transparent border border-border text-text hover:bg-surface-muted rounded-sm px-6 py-3 font-button text-button-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
+        <span>Contact Me</span>
+      </a>
+    </div>
+  </div>
+</section>
