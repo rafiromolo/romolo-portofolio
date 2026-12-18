@@ -5,125 +5,63 @@ import { toHTML } from "@portabletext/to-html";
 const careers = await getAllCareers();
 ---
 
-<div id="container">
-  <main>
-    <section id="karir">
-      <div class="blob" aria-hidden="true"></div>
-      <div class="karir-heading">
-        <div>
-          <p class="eyebrow">Pengalaman</p>
-          <h2>Perjalanan Karir</h2>
-        </div>
-        <a class="view-all" href="/career">
-          Lihat Semua <span aria-hidden="true">&rarr;</span>
-        </a>
+<section id="career" class="border-t border-border">
+  <div class="max-w-6xl mx-auto px-6 md:px-8 lg:px-16 py-16 md:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div class="lg:col-span-4 flex flex-col gap-3">
+        <span class="font-meta text-meta-sm uppercase tracking-wider text-text-secondary">
+          Experience
+        </span>
+        <h2 class="font-h2 text-h2-mobile md:text-h2 text-text">
+          Career Journey
+        </h2>
+        <p class="font-body text-body-md text-text-secondary text-pretty">
+          Roles spanning frontend architecture, backend integration, and structured CMS delivery.
+        </p>
       </div>
-      <ol class="timeline">
+
+      <div class="lg:col-span-8 flex flex-col">
         {
           careers.map((entry) => (
-            <li class="timeline-item">
-              <div class="marker">
-                <span
-                  class:list={["dot", { current: entry.isCurrent }]}
-                  aria-hidden="true"
-                />
-              </div>
-              <div
-                class:list={[
-                  "card",
-                  "entry-card",
-                  { "entry-card--current": entry.isCurrent },
-                ]}
-              >
-                <div class="entry-head">
-                  <h2>{entry.role}</h2>
-                  {entry.isCurrent && (
-                    <span class="badge-current">Saat ini</span>
-                  )}
+            <article class="first:pb-8 not-first:py-8 last:pt-8 border-b border-border flex flex-col gap-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <div class="flex flex-wrap items-center gap-3">
+                    <h3 class="font-h3 text-h3-mobile md:text-h3 text-text">
+                      {entry.role}
+                    </h3>
+                    {entry.isCurrent && (
+                      <span class="inline-flex items-center bg-accent text-on-accent rounded-sm px-2 py-1 font-meta text-meta-sm">
+                        Current
+                      </span>
+                    )}
+                  </div>
+                  <p class="font-label text-label-md text-text-secondary">
+                    {entry.company}
+                  </p>
                 </div>
-                <p class="company">{entry.company}</p>
-                <p class="period">{entry.period}</p>
 
-                {entry.details && entry.details.length > 0 && (
-                  <ul class="details">
-                    {entry.details.map((detail) => (
-                      <li set:html={toHTML(detail as any)} />
-                    ))}
-                  </ul>
-                )}
+                <div class="flex flex-col lg:items-end gap-1">
+                  <span class="font-meta text-meta-sm text-text-secondary tabular-nums">
+                    {entry.period}
+                  </span>
+                  <span class="font-meta text-meta-sm text-text-secondary">
+                    Liverpool, England
+                  </span>
+                </div>
               </div>
-            </li>
+
+              {entry.details && entry.details.length > 0 && (
+                <ul class="flex flex-col gap-2 text-body-md font-body text-text-secondary list-disc pl-4">
+                  {entry.details.map((detail) => (
+                    <li set:html={toHTML(detail as any)} />
+                  ))}
+                </ul>
+              )}
+            </article>
           ))
         }
-      </ol>
-    </section>
-  </main>
-</div>
-
-<style>
-  #karir {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .blob {
-    position: absolute;
-    width: 380px;
-    height: 380px;
-    background: var(--gradient);
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.15;
-    top: -10%;
-    left: -10%;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .karir-heading {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 2.5rem;
-    flex-wrap: wrap;
-  }
-
-  .karir-heading .eyebrow {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.85rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin: 0 0 0.4rem;
-  }
-
-  .karir-heading .view-all {
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--color-text);
-    white-space: nowrap;
-    padding-bottom: 0.3rem;
-  }
-
-  .company {
-    font-weight: 600;
-    margin: 0.3rem 0 0.15rem;
-  }
-
-  .summary {
-    color: var(--color-muted);
-    margin: 0;
-  }
-
-  @media (max-width: 600px) {
-    .timeline-item {
-      grid-template-columns: 1.5rem 1fr;
-      gap: 0.85rem;
-    }
-  }
-</style>
+      </div>
+    </div>
+  </div>
+</section>
