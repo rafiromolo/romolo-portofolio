@@ -1,82 +1,92 @@
-<div id="container">
-  <main>
-    <section id="skill">
-      <h2>Skill &amp; Spesialisasi</h2>
-      <div class="skill-grid">
-        <div class="card">
-          <h3>Bahasa &amp; Framework</h3>
-          <div class="tag-container">
-            <span class="tag"
-              ><span class="skill-icons--react-light"></span>React</span
-            >
-            <span class="tag"
-              ><span class="skill-icons--vuejs-light"></span>Vue</span
-            >
-            <span class="tag"
-              ><span class="skill-icons--astro"></span>Astro</span
-            >
-            <span class="tag"
-              ><span class="skill-icons--python-light"></span>Python</span
-            >
-            <span class="tag"
-              ><span class="skill-icons--php-light"></span>PHP</span
-            >
-            <span class="tag"
-              ><span class="logos--codeigniter-icon"></span>CodeIgniter</span
-            >
-            <span class="tag"><span class="logos--sap"></span>ABAP</span>
-          </div>
+<section id="skills" class="border-t border-border">
+  <div class="max-w-6xl mx-auto px-6 md:px-8 lg:px-space-16 py-16 md:py-24">
+    <div class="flex flex-col gap-3 max-w-2xl mb-12">
+      <span class="font-meta text-meta-sm uppercase tracking-wider text-text-secondary">
+        Capabilities
+      </span>
+      <h2 class="font-h2 text-h2-mobile md:text-h2 text-text">
+        Skills &amp; Specialization
+      </h2>
+      <p class="font-body text-body-md text-text-secondary text-pretty">
+        Core technologies used in production across frontend interfaces, backend services, and content infrastructure.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <article class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4 h-full">
+        <header class="flex flex-col gap-1">
+          <span class="font-meta text-meta-sm uppercase tracking-wider text-text-secondary">01 · Core</span>
+          <h3 class="font-h3 text-h3-mobile md:text-h3 text-text">Languages &amp; Web</h3>
+        </header>
+        <p class="font-body text-body-md text-text-secondary">
+          Type-safe application logic and semantic, accessible markup.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2 mt-auto">
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            JavaScript
+          </span>
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            TypeScript
+          </span>
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            HTML5 & CSS3
+          </span>
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            Python
+          </span>
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            PHP
+          </span>
         </div>
-        <div class="card">
-          <h3>Tools</h3>
-          <div class="tag-container">
-            <span class="tag"
-              ><span class="skill-icons--github-light"></span>GitHub</span
-            >
-            <span class="tag"
-              ><span class="skill-icons--vscode-light"></span>VS Code</span
-            >
-            <span class="tag"
-              ><span class="logos--tableau-icon"></span>Tableau</span
-            >
-            <span class="tag"><span class="logos--sap"></span>SAP</span>
-            <span class="tag"
-              ><span class="thesvg-color--colab-google"></span>Colab</span
-            >
-          </div>
+      </article>
+
+      <article class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4 h-full">
+        <header class="flex flex-col gap-1">
+          <span class="font-meta text-meta-sm uppercase tracking-wider text-text-secondary">02 · UI &amp; App</span>
+          <h3 class="font-h3 text-h3-mobile md:text-h3 text-text">Frameworks &amp; Styling</h3>
+        </header>
+        <p class="font-body text-body-md text-text-secondary">
+          Fast static-first delivery paired with interactive React islands.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2 mt-auto">
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            Vue
+          </span>
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            React
+          </span>
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            Astro
+          </span>
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            Tailwind CSS
+          </span>
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            CodeIgniter
+          </span>
         </div>
-      </div>
-    </section>
-  </main>
-</div>
+      </article>
 
-<style>
-  #skill {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .skill-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-
-  .skill-grid h3 {
-    font-size: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .tag-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .tag {
-    display: flex;
-    align-items: center;
-    gap: 0.2rem;
-  }
-</style>
+      <article class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4 h-full">
+        <header class="flex flex-col gap-1">
+          <span class="font-meta text-meta-sm uppercase tracking-wider text-text-secondary">03 · Platform</span>
+          <h3 class="font-h3 text-h3-mobile md:text-h3 text-text">CMS &amp; Infrastructure</h3>
+        </header>
+        <p class="font-body text-body-md text-text-secondary">
+          Structured content modeling, deployment pipelines, and email delivery.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-2 mt-auto">
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            Sanity CMS
+          </span>
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            Strapi
+          </span>
+          <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+            Git
+          </span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
