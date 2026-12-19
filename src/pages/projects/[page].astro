@@ -21,64 +21,58 @@ const { page } = Astro.props;
     </p>
 
     <div class="project-grid">
-      {
-        page.data.map((project) => (
-          <article class="card">
-            <img src={project.coverImageUrl} alt="" class="card-img" />
-            <h3>
-              <a class="project-title" href={`/projects/${project.slug}`}>
-                {project.title}
-              </a>
-            </h3>
-            <p>{project.excerpt}</p>
-            <div class="tag-container">
-              {project.tech.map((tech) => (
-                <span class="tag">{tech}</span>
-              ))}
-            </div>
-            <div class="links">
-              <a
-                class="btn-primary"
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener"
-              >
-                Lihat Live &rarr;
-              </a>
-              <a
-                class="btn-secondary"
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener"
-              >
-                Repo &rarr;
-              </a>
-            </div>
-          </article>
-        ))
-      }
+      {page.data.map((project) => (
+        <article class="card">
+          <img src={project.coverImageUrl} alt="" class="card-img" />
+          <h3>
+            <a class="project-title" href={`/projects/${project.slug}`}>
+              {project.title}
+            </a>
+          </h3>
+          <p>{project.excerpt}</p>
+          <div class="tag-container">
+            {project.tech.map((tech) => (
+              <span class="tag">{tech}</span>
+            ))}
+          </div>
+          <div class="links">
+            <a
+              class="btn-primary"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener"
+            >
+              Lihat Live &rarr;
+            </a>
+            <a
+              class="btn-secondary"
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener"
+            >
+              Repo &rarr;
+            </a>
+          </div>
+        </article>
+      ))}
     </div>
 
     <nav class="pagination" aria-label="Navigasi halaman">
-      {
-        page.url.prev ? (
-          <a href={page.url.prev}>&larr; Sebelumnya</a>
-        ) : (
-          <span class="disabled">&larr; Sebelumnya</span>
-        )
-      }
+      {page.url.prev ? (
+        <a href={page.url.prev}>&larr; Sebelumnya</a>
+      ) : (
+        <span class="disabled">&larr; Sebelumnya</span>
+      )}
 
-      <span class="page-info"
-        >Halaman {page.currentPage} dari {page.lastPage}</span
-      >
+      <span class="page-info">
+        Halaman {page.currentPage} dari {page.lastPage}
+      </span>
 
-      {
-        page.url.next ? (
-          <a href={page.url.next}>Selanjutnya &rarr;</a>
-        ) : (
-          <span class="disabled">Selanjutnya &rarr;</span>
-        )
-      }
+      {page.url.next ? (
+        <a href={page.url.next}>Selanjutnya &rarr;</a>
+      ) : (
+        <span class="disabled">Selanjutnya &rarr;</span>
+      )}
     </nav>
   </section>
 </Layout>

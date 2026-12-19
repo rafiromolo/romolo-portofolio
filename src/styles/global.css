@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 
 @theme {
@@ -19,25 +18,25 @@
   /* =========================
      COLORS
      ========================= */
-  --color-bg: #F8FAFC;
-  --color-surface: #FAFCFE;
-  --color-surface-muted: #EFF1F3;
+  --color-bg: #f8fafc;
+  --color-surface: #fafcfe;
+  --color-surface-muted: #eff1f3;
 
-  --color-text: #17243A;
+  --color-text: #17243a;
   --color-text-secondary: #424751;
-  --color-text-muted: #5A5E69;
+  --color-text-muted: #5a5e69;
 
-  --color-border: #C4C7C9;
+  --color-border: #c4c7c9;
 
   --color-accent: #243147;
-  --color-on-accent: #FAFCFE;
-  --color-accent-hover: #0E1C31;
+  --color-on-accent: #fafcfe;
+  --color-accent-hover: #0e1c31;
 
-  --color-dark-surface: #17243A;
+  --color-dark-surface: #17243a;
   --color-dark-surface-raised: #243147;
-  --color-dark-text: #F8FAFC;
-  --color-dark-muted: #C2C6D3;
-  --color-dark-border: #3A475F;
+  --color-dark-text: #f8fafc;
+  --color-dark-muted: #c2c6d3;
+  --color-dark-border: #3a475f;
 
   /* =========================
      TYPOGRAPHY

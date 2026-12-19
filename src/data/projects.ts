@@ -1,15 +1,15 @@
 export type ProjectEntry = {
-    slug: string;
-    title: string;
-    description: string;
-    fullDescription?: string;
-    role?: string;
-    image: string; // thumbnail utama untuk card & header halaman detail
-    tags: string[];
-    liveLink?: string;
-    repoLink?: string;
-    gallery?: string[];
-}
+  slug: string;
+  title: string;
+  description: string;
+  fullDescription?: string;
+  role?: string;
+  image: string; // thumbnail utama untuk card & header halaman detail
+  tags: string[];
+  liveLink?: string;
+  repoLink?: string;
+  gallery?: string[];
+};
 
 export const projects: ProjectEntry[] = [
   {
@@ -64,5 +64,4 @@ export const projects: ProjectEntry[] = [
   },
 ];
 
-export const latestProject = [...projects]
-    .slice(0, 4);
+export const latestProject = [...projects].slice(0, 4);

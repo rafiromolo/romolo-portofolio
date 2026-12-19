@@ -16,51 +16,50 @@ const careers = await getAllCareers();
           Career Journey
         </h2>
         <p class="font-body text-body-md text-text-secondary text-pretty">
-          Roles spanning frontend architecture, backend integration, and structured CMS delivery.
+          Roles spanning frontend architecture, backend integration, and
+          structured CMS delivery.
         </p>
       </div>
 
       <div class="lg:col-span-8 flex flex-col">
-        {
-          careers.map((entry) => (
-            <article class="first:pb-8 not-first:py-8 last:pt-8 border-b border-border flex flex-col gap-4">
-              <div class="flex flex-wrap items-start justify-between gap-3">
-                <div class="flex flex-col gap-1">
-                  <div class="flex flex-wrap items-center gap-3">
-                    <h3 class="font-h3 text-h3-mobile md:text-h3 text-text">
-                      {entry.role}
-                    </h3>
-                    {entry.isCurrent && (
-                      <span class="inline-flex items-center bg-accent text-on-accent rounded-sm px-2 py-1 font-meta text-meta-sm">
-                        Current
-                      </span>
-                    )}
-                  </div>
-                  <p class="font-label text-label-md text-text-secondary">
-                    {entry.company}
-                  </p>
+        {careers.map((entry) => (
+          <article class="first:pb-8 not-first:py-8 last:pt-8 border-b border-border flex flex-col gap-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-3">
+                  <h3 class="font-h3 text-h3-mobile md:text-h3 text-text">
+                    {entry.role}
+                  </h3>
+                  {entry.isCurrent && (
+                    <span class="inline-flex items-center bg-accent text-on-accent rounded-sm px-2 py-1 font-meta text-meta-sm">
+                      Current
+                    </span>
+                  )}
                 </div>
-
-                <div class="flex flex-col lg:items-end gap-1">
-                  <span class="font-meta text-meta-sm text-text-secondary tabular-nums">
-                    {entry.period}
-                  </span>
-                  <span class="font-meta text-meta-sm text-text-secondary">
-                    Liverpool, England
-                  </span>
-                </div>
+                <p class="font-label text-label-md text-text-secondary">
+                  {entry.company}
+                </p>
               </div>
 
-              {entry.details && entry.details.length > 0 && (
-                <ul class="flex flex-col gap-2 text-body-md font-body text-text-secondary list-disc pl-4">
-                  {entry.details.map((detail) => (
-                    <li set:html={toHTML(detail as any)} />
-                  ))}
-                </ul>
-              )}
-            </article>
-          ))
-        }
+              <div class="flex flex-col lg:items-end gap-1">
+                <span class="font-meta text-meta-sm text-text-secondary tabular-nums">
+                  {entry.period}
+                </span>
+                <span class="font-meta text-meta-sm text-text-secondary">
+                  Liverpool, England
+                </span>
+              </div>
+            </div>
+
+            {entry.details && entry.details.length > 0 && (
+              <ul class="flex flex-col gap-2 text-body-md font-body text-text-secondary list-disc pl-4">
+                {entry.details.map((detail) => (
+                  <li set:html={toHTML(detail as any)} />
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
       </div>
     </div>
   </div>

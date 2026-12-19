@@ -36,53 +36,47 @@ const bodyHtml = project.body
     <p class="eyebrow">Project</p>
     <h1 class="project-title">{project.title}</h1>
     <p class="date">
-      {
-        new Date(project.publishedAt).toLocaleDateString("id-ID", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })
-      }
+      {new Date(project.publishedAt).toLocaleDateString("id-ID", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })}
     </p>
 
     <div class="tech-row">
-      {project.tech.map((tech) => <span class="tag">{tech}</span>)}
+      {project.tech.map((tech) => (
+        <span class="tag">{tech}</span>
+      ))}
     </div>
 
-    {
-      project.coverImageUrl && (
-        <div class="cover-image">
-          <img src={project.coverImageUrl} alt="" />
-        </div>
-      )
-    }
+    {project.coverImageUrl && (
+      <div class="cover-image">
+        <img src={project.coverImageUrl} alt="" />
+      </div>
+    )}
 
     <div class="links">
-      {
-        project.liveUrl && (
-          <a
-            class="btn-primary"
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener"
-          >
-            Lihat Live &rarr;
-          </a>
-        )
-      }
+      {project.liveUrl && (
+        <a
+          class="btn-primary"
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener"
+        >
+          Lihat Live &rarr;
+        </a>
+      )}
 
-      {
-        project.githubUrl && (
-          <a
-            class="btn-secondary"
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener"
-          >
-            Lihat Repo &rarr;
-          </a>
-        )
-      }
+      {project.githubUrl && (
+        <a
+          class="btn-secondary"
+          href={project.githubUrl}
+          target="_blank"
+          rel="noopener"
+        >
+          Lihat Repo &rarr;
+        </a>
+      )}
     </div>
 
     <div class="detail-body">
