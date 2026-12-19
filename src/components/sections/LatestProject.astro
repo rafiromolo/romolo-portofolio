@@ -23,7 +23,13 @@ const projects = await getAllProjects();
       {projects.map((project) => (
         <article class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4 h-full">
           <div class="w-full aspect-video bg-surface-muted border border-border rounded-sm overflow-hidden">
-            <img src={project.coverImageUrl} alt={project.title} />
+            <img
+              src={project.coverImageUrl}
+              alt={project.title}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover"
+            />
           </div>
 
           <header class="flex flex-col gap-1">
