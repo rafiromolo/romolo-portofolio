@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import type { SanityBirthdayMemory } from "../../lib/sanity";
 
 /* =========================================================
    KONTEN — edit bagian ini saja untuk mengubah isi halaman
@@ -7,7 +8,7 @@ import Layout from "../../layouts/Layout.astro";
 
 // Waktu ulang tahun (WIB). Countdown selesai tepat pada waktu ini,
 // lalu bagian "Birthday morning" otomatis tampil.
-const BIRTHDAY_ISO = "2026-12-22T00:00:00+07:00";
+const BIRTHDAY_ISO = "2026-11-22T00:00:00+07:00";
 const DATE_LABEL = "December 22";
 
 const HER_NAME = "Elza";
@@ -15,41 +16,24 @@ const MY_NAME = "Rafi";
 
 // TODO: ganti dengan isi surat yang sebenarnya.
 const letter = {
-  greeting: `Dearest ${HER_NAME},`,
+  greeting: `Dear ${HER_NAME},`,
   paragraphs: [
-    "Another year around the sun with you has been my favorite chapter yet. I love the way you make ordinary Tuesday mornings feel unhurried, the quiet concentration when you read in the afternoon sun, and the warmth you bring into every room you enter.",
-    "Thank you for every shared coffee, every late-night walk, and every gentle moment in between. I hope this year brings you as much kindness and light as you give so effortlessly to everyone around you.",
+    "Selamat ulang tahun, Sayang! Udah 25 tahun nih. Semoga semua yang kamu cita-citakan di usia yang baru ini dimudahkan jalannya. Semoga diberi kesehatan selalu, kebahagiaan, dan kekuatan untuk menjalani kehidupan. Terima kasih atas semua waktu yang kita lalui bersama. Suka, duka, tawa, canda, tangis, semuanya. Maaf sudah banyak membuatmu menangis. Masih banyak hal lagi yang ingin kujalani denganmu. Banyak cita-citaku yang melibatkanmu. Maka, izinkan aku buat menjalani dan mewujudkannya bersamamu.",
+    "Terima kasih atas semua perhatian, kasih sayang, teguran, dan cinta yang kamu beri selama ini. Aku tidak pernah menyesal mengajakmu war sepatu. Aku tidak pernah menyesal mengajakmu jogging. Aku tidak pernah menyesal mengajakmu nonton bang Radit. Semua itu mengarah ke momen-momen bahagia di hidupku. Satu hal yang aku sesali adalah aku selalu membuatmu menangis. Maaf juga, kita merayakan ulang tahun di tengah hubungan kita yang banyak huru hara. Semoga kita bisa menjadi pribadi dan pasangan yang lebih baik.",
+    "Sekali lagi, selamat ulang tahun! Maaf kalau perayaannya sederhana. Tapi aku yakinkan padamu, cintaku padamu lebih besar dari ini.",
   ],
-  signoff: "Always yours,",
+  signoff: "With Love,",
 };
 
 // TODO: ganti dengan momen yang sebenarnya.
 // Taruh foto di public/assets/img/elza-birthday/ lalu isi `image`,
 // contoh: image: "/assets/img/elza-birthday/memory-1.jpg"
 // Selama `image` kosong, kartu menampilkan placeholder.
-const memories: {
-  title: string;
-  meta: string;
-  caption: string;
-  image?: string;
-  alt?: string;
-}[] = [
-  {
-    title: "Our favorite moment #1",
-    meta: "Date · Place",
-    caption: "A short line about this memory.",
-  },
-  {
-    title: "Our favorite moment #2",
-    meta: "Date · Place",
-    caption: "A short line about this memory.",
-  },
-  {
-    title: "Our favorite moment #3",
-    meta: "Date · Place",
-    caption: "A short line about this memory.",
-  },
-];
+interface Props {
+  memories: SanityBirthdayMemory[];
+}
+
+const { memories } = Astro.props;
 
 const giftOptions = [
   {
@@ -283,10 +267,10 @@ const countdownTiles = [
               {memories.map((memory) => (
                 <article class="memory">
                   <div class="memory-photo">
-                    {memory.image ? (
+                    {memory.imageUrl ? (
                       <img
-                        src={memory.image}
-                        alt={memory.alt ?? memory.title}
+                        src={memory.imageUrl}
+                        alt={memory.alt}
                         loading="lazy"
                       />
                     ) : (
@@ -299,8 +283,7 @@ const countdownTiles = [
                     )}
                   </div>
                   <div class="memory-text">
-                    <h3 class="headline-sm">{memory.title}</h3>
-                    <p class="label label-plain muted">{memory.meta}</p>
+                    <h3 class="headline-sm">{memory.caption}</h3>
                   </div>
                   <p class="body-sm muted memory-caption">{memory.caption}</p>
                 </article>
