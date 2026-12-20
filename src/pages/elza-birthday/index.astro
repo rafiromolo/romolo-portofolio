@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import type { SanityBirthdayMemory } from "../../lib/sanity";
+import { getElzaBirthday, type SanityBirthdayMemory } from "../../lib/sanity";
 
 /* =========================================================
    KONTEN — edit bagian ini saja untuk mengubah isi halaman
@@ -29,11 +29,9 @@ const letter = {
 // Taruh foto di public/assets/img/elza-birthday/ lalu isi `image`,
 // contoh: image: "/assets/img/elza-birthday/memory-1.jpg"
 // Selama `image` kosong, kartu menampilkan placeholder.
-interface Props {
-  memories: SanityBirthdayMemory[];
-}
+const birthdayData = await getElzaBirthday();
 
-const { memories } = Astro.props;
+const memories = birthdayData?.memories ?? [];
 
 const giftOptions = [
   {
@@ -285,7 +283,7 @@ const countdownTiles = [
                   <div class="memory-text">
                     <h3 class="headline-sm">{memory.caption}</h3>
                   </div>
-                  <p class="body-sm muted memory-caption">{memory.caption}</p>
+                  {/* <p class="body-sm muted memory-caption">{memory.caption}</p> */}
                 </article>
               ))}
             </div>
