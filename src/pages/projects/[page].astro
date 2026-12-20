@@ -12,125 +12,201 @@ const { page } = Astro.props;
 ---
 
 <Layout title="Projects - Rafi Romolo">
-  <section id="project">
-    <h1>Projects</h1>
-    <p class="intro">
-      Daftar lengkap project yang pernah saya kerjakan, baik itu project pribadi
-      maupun project untuk klien. Setiap project memiliki deskripsi singkat,
-      teknologi yang digunakan, serta link ke versi live dan repositori kode.
-    </p>
+  <section
+    id="project"
+    class="max-w-6xl mx-auto px-6 md:px-8 lg:px-16 pt-12 pb-8 md:pt-16 md:pb-12"
+  >
+    <div class="flex flex-col gap-6">
+      <div class="max-w-3xl flex flex-col gap-3">
+        <span class="font-meta text-meta-sm uppercase tracking-wider text-text-secondary">
+          Project Archive
+        </span>
+        <h1 class="font-h1 text-h1-mobile md:text-h1 text-text text-balance">
+          Explore Projects
+        </h1>
+        <p class="font-body text-body-lg text-text-secondary text-pretty">
+          Filter by project type or technology stack across web applications,
+          data pipelines, and Android apps.
+        </p>
+      </div>
 
-    <div class="project-grid">
-      {page.data.map((project) => (
-        <article class="card">
-          <img src={project.coverImageUrl} alt="" class="card-img" />
-          <h3>
-            <a class="project-title" href={`/projects/${project.slug}`}>
-              {project.title}
-            </a>
-          </h3>
-          <p>{project.excerpt}</p>
-          <div class="tag-container">
-            {project.tech.map((tech) => (
-              <span class="tag">{tech}</span>
-            ))}
+      <!-- Search & Filter Panel -->
+      <div class="bg-surface border border-border rounded-md p-6 flex flex-col gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+          <!-- Search Input -->
+          <div class="lg:col-span-8">
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-text">
+                Search Projects
+              </span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-text-secondary text-body-lg absolute left-3 pointer-events-none">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1em"
+                    height="1em"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <g fill="none">
+                      <path
+                        fill="currentColor"
+                        d="M17.8 10.26a7.61 7.61 0 1 1-15.23 0a7.61 7.61 0 0 1 15.22 0"
+                        opacity=".2"
+                      />
+                      <path
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="1.5"
+                        d="m15.68 15.63l5.7 5.7M17.8 10.26a7.6 7.6 0 0 1-7.62 7.6a7.61 7.61 0 1 1 7.61-7.6"
+                      />
+                    </g>
+                  </svg>
+                </span>
+                <input
+                  type="search"
+                  id="explore-search"
+                  placeholder="Search by project name, problem, or stack..."
+                  class="w-full bg-bg border border-border rounded-sm pl-10 pr-4 py-3 font-body text-body-md text-text placeholder:text-text-secondary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-1 focus:ring-offset-surface transition-colors duration-state-change"
+                />
+              </div>
+            </label>
           </div>
-          <div class="links">
-            <a
-              class="btn-primary"
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener"
-            >
-              Lihat Live &rarr;
-            </a>
-            <a
-              class="btn-secondary"
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener"
-            >
-              Repo &rarr;
-            </a>
+
+          <!-- Project Type Dropdown -->
+          <div class="lg:col-span-4">
+            <label for="project-type-select" class="flex flex-col gap-2">
+              <div class="relative flex items-center">
+                <select
+                  id="project-type-select"
+                  aria-label="Filter by project type"
+                  class="w-full appearance-none bg-none bg-bg border border-border rounded-sm pl-4 pr-10 py-3 font-body text-body-md text-text focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-1 focus:ring-offset-surface transition-colors duration-state-change cursor-pointer"
+                >
+                  <option value="all">All Types</option>
+                  <option value="web">Web</option>
+                  <option value="data">Data</option>
+                </select>
+                <span class="material-symbols-outlined text-text-secondary text-body-lg absolute right-3 pointer-events-none">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1em"
+                    height="1em"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="1.5"
+                      d="m4.48 8.97l4.68 4.7c1.34 1.33 2 2 2.83 2s1.5-.67 2.83-2l4.7-4.7"
+                    />
+                  </svg>
+                </span>
+              </div>
+            </label>
           </div>
-        </article>
-      ))}
+        </div>
+      </div>
+
+      <!-- Results Grid -->
+      <div
+        id="explore-grid"
+        class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch"
+      >
+        {page.data.map((project) => (
+          <article class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4 h-full">
+            <div class="w-full aspect-video bg-surface-muted border border-border rounded-sm overflow-hidden">
+              <img src={project.coverImageUrl} alt="" />
+            </div>
+            <header class="flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-meta text-meta-sm uppercase tracking-wider text-text-secondary">
+                  Web App · Enterprise
+                </span>
+                <span class="font-meta text-meta-sm text-text-secondary tabular-nums">
+                  2025
+                </span>
+              </div>
+              <h2 class="font-h3 text-h3-mobile md:text-h3 text-text">
+                {project.title}
+              </h2>
+            </header>
+            <div class="flex flex-col gap-4 flex-1">
+              <p class="font-body text-body-md text-text-secondary">
+                {project.excerpt}
+              </p>
+              <div class="flex flex-wrap gap-2 mt-auto">
+                {project.tech.map((tech) => (
+                  <span class="inline-flex items-center bg-surface-muted border border-border text-text rounded-sm px-3 py-1 font-meta text-meta-sm">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <footer class="pt-4 border-t border-border flex flex-wrap items-center gap-6">
+              <a
+                href={`/projects/${project.slug}`}
+                class="inline-flex items-center gap-1 font-button text-button-md text-accent hover:text-accent-hover transition-colors duration-state-change"
+              >
+                <span>Project Details</span>
+                <span class="text-body-md">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1em"
+                    height="1em"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4 12h16m-7-7l7 7l-7 7"
+                    />
+                  </svg>
+                </span>
+              </a>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  class="inline-flex items-center gap-1 font-button text-button-md text-accent hover:text-accent-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                >
+                  <span>Live Demo</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1em"
+                    height="1em"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M18 6L6 18M8 6h10v10"
+                    />
+                  </svg>
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  class="inline-flex items-center gap-1 font-button text-button-md text-accent hover:text-accent-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                >
+                  GitHub
+                </a>
+              )}
+            </footer>
+          </article>
+        ))}
+      </div>
     </div>
-
-    <nav class="pagination" aria-label="Navigasi halaman">
-      {page.url.prev ? (
-        <a href={page.url.prev}>&larr; Sebelumnya</a>
-      ) : (
-        <span class="disabled">&larr; Sebelumnya</span>
-      )}
-
-      <span class="page-info">
-        Halaman {page.currentPage} dari {page.lastPage}
-      </span>
-
-      {page.url.next ? (
-        <a href={page.url.next}>Selanjutnya &rarr;</a>
-      ) : (
-        <span class="disabled">Selanjutnya &rarr;</span>
-      )}
-    </nav>
   </section>
 </Layout>
-
-<style>
-  h1 {
-    font-size: 2.5rem;
-  }
-
-  .intro {
-    color: var(--color-muted);
-    /* max-width: 60ch; */
-    margin: 0 0 3rem;
-  }
-
-  .card a {
-    text-decoration: none;
-  }
-
-  .project-title {
-    color: var(--color-text);
-  }
-
-  .project-title:hover {
-    color: var(--color-muted);
-  }
-
-  .links {
-    display: flex;
-    gap: 0.6rem;
-    margin-top: 0.4rem;
-  }
-
-  .btn-primary,
-  .btn-secondary {
-    padding: 0.4rem 1rem;
-  }
-
-  .pagination {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-top: 3rem;
-  }
-
-  .pagination a {
-    font-weight: 600;
-  }
-
-  .pagination .disabled {
-    color: var(--color-muted);
-    opacity: 0.4;
-    pointer-events: none;
-  }
-
-  .page-info {
-    color: var(--color-muted);
-    font-size: 0.9rem;
-  }
-</style>
