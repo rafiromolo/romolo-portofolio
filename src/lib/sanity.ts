@@ -173,3 +173,43 @@ export async function getLittleMoreTopics(): Promise<LittleMoreTopic[]> {
     }`,
   );
 }
+
+/* Elza Birthday */
+
+export type SanityBirthdayMemory = {
+  _key: string;
+  image: unknown;
+  imageUrl: string | null;
+  alt?: string;
+  caption?: string;
+  date?: string;
+};
+
+export type SanityBirthday = {
+  _id: string;
+  title: string;
+  memories: SanityBirthdayMemory[];
+};
+
+const BIRTHDAY_FIELDS = `
+  _id,
+  title,
+  memories[] {
+    _key,
+    image,
+    alt,
+    caption,
+    date,
+    "imageUrl": image.asset->url
+  }
+`;
+
+export async function getElzaBirthday(): Promise<SanityBirthday | null> {
+  if (!sanityClient) return null;
+
+  return sanityClient.fetch(
+    `*[_type == "elzaBirthday"][0] {
+      ${BIRTHDAY_FIELDS}
+    }`,
+  );
+}
