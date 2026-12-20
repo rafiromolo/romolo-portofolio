@@ -32,118 +32,49 @@ const bodyHtml = project.body
 ---
 
 <Layout title={`${project.title} - Rafi Romolo`}>
-  <section id="project-detail">
-    <p class="eyebrow">Project</p>
-    <h1 class="project-title">{project.title}</h1>
-    <p class="date">
-      {new Date(project.publishedAt).toLocaleDateString("id-ID", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })}
-    </p>
-
-    <div class="tech-row">
-      {project.tech.map((tech) => (
-        <span class="tag">{tech}</span>
-      ))}
-    </div>
-
-    {project.coverImageUrl && (
-      <div class="cover-image">
-        <img src={project.coverImageUrl} alt="" />
+  <section
+    id="project-detail"
+    class="max-w-6xl mx-auto px-6 md:px-8 lg:px-16 pt-12 pb-12 md:pt-16 md:pb-16"
+  >
+    <div class="flex flex-col gap-8">
+      <div>
+        <a
+          href=""
+          class="inline-flex items-center gap-2 font-label text-label-md text-text-secondary hover:text-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+        >
+          <span class="text-body-lg">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="1em"
+              height="1em"
+              viewBox="0 0 24 24"
+            >
+              <path d="M0 0h24v24H0z" fill="none" />
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.5"
+                d="m10.8 19.14l-4.25-4.23c-1.33-1.34-2-2-2-2.83s.66-1.5 2-2.83L10.8 5m8.92 7.07H4.67"
+              />
+            </svg>
+          </span>
+          <span>Back to Selected Projects</span>
+        </a>
       </div>
-    )}
 
-    <div class="links">
-      {project.liveUrl && (
-        <a
-          class="btn-primary"
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener"
-        >
-          Lihat Live &rarr;
-        </a>
-      )}
-
-      {project.githubUrl && (
-        <a
-          class="btn-secondary"
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener"
-        >
-          Lihat Repo &rarr;
-        </a>
-      )}
-    </div>
-
-    <div class="detail-body">
-      <h2>Tentang Project Ini</h2>
-      <div class="content" set:html={bodyHtml} />
+      <div class="max-w-3xl flex flex-col gap-4">
+        <span class="font-meta text-meta-sm uppercase tracking-wider text-text-secondary">
+          //Enterprise Web App · Case Study
+        </span>
+        <h1 class="font-h1 text-h1-mobile md:text-h1 text-text text-balance">
+          {project.title}
+        </h1>
+        <p class="font-body text-body-lg text-text-secondary text-pretty">
+          {project.excerpt}
+        </p>
+      </div>
     </div>
   </section>
 </Layout>
-
-<style>
-  h1.project-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-  }
-
-  .cover-image {
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 2rem;
-    box-shadow: 0 20px 45px -20px rgba(15, 47, 107, 0.3);
-  }
-
-  .cover-image img {
-    width: 100%;
-    display: block;
-  }
-
-  .date {
-    color: var(--color-muted);
-    font-size: 0.85rem;
-    margin-top: -0.3rem;
-  }
-
-  .tech-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .links {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-
-  .detail-body {
-    margin-top: 2rem;
-  }
-
-  .detail-body p {
-    color: var(--color-muted);
-    font-size: 1rem;
-    line-height: 1.6;
-  }
-
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-    max-width: 100%;
-  }
-
-  .gallery-item {
-    border-radius: 12px;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-  }
-</style>
