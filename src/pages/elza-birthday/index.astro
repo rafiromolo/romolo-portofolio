@@ -55,6 +55,13 @@ const giftOptions = [
     text: "Three lit candles waiting for your birthday wish.",
     cta: "Make a wish",
   },
+  {
+    key: "invitation",
+    icon: "event_note",
+    title: "Invitation",
+    text: "Our December 22 evening, dinner and gift reveal.",
+    cta: "Open Invitation",
+  },
 ];
 
 // Ikon inline (gaya Lucide) supaya tidak perlu memuat font ikon eksternal.
@@ -68,6 +75,15 @@ const icons: Record<string, string> = {
   images:
     '<path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/>',
   cake: '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/>',
+  event_note:
+    '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/><path d="M8 15h.01M12 15h.01M16 15h.01"/>',
+  car: '<path d="M5 17h14l1-5-2-5H6l-2 5 1 5Z"/><path d="M5 17v2m14-2v2M4 12h16"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/>',
+
+  camera:
+    '<path d="M14 4h-4l-2 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2-3Z"/><circle cx="12" cy="13" r="3"/>',
+
+  restaurant:
+    '<path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M18 2v20M18 2c-2 2-3 5-3 8h3"/>',
 };
 
 const countdownTiles = [
@@ -191,7 +207,7 @@ const countdownTiles = [
             </h2>
           </div>
 
-          <div class="grid-3">
+          <div class="grid-4">
             {giftOptions.map((option) => (
               <button
                 type="button"
@@ -470,6 +486,149 @@ const countdownTiles = [
               </div>
             </article>
           </section>
+
+          <!-- Invitation -->
+          <section
+            class="detail"
+            id="detail-invitation"
+            aria-labelledby="invitation-heading"
+            hidden
+          >
+            <article class="paper paper-soft invitation-card">
+              <header class="invitation-head">
+                <span class="label label-rose">
+                  Digital invitation · {DATE_LABEL}
+                </span>
+
+                <h2 class="headline-lg" id="invitation-heading">
+                  Our birthday evening rundown
+                </h2>
+
+                <p class="body-md muted invitation-description">
+                  Everything is planned for us—just be ready at 18:30 and bring
+                  your brightest smile.
+                </p>
+              </header>
+
+              <ol class="invitation-timeline">
+                <li class="timeline-item">
+                  <span class="timeline-icon">
+                    <svg
+                      class="icon"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      set:html={icons.car}
+                    />
+                  </span>
+
+                  <div class="timeline-content">
+                    <div class="timeline-meta">
+                      <h3 class="headline-sm">Pick up my princess</h3>
+                      <span class="timeline-time">18:30 · Kos Pak Tatang</span>
+                    </div>
+
+                    <p class="body-sm muted">
+                      I will be waiting right outside to pick you up and kick
+                      off your birthday evening together.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="timeline-item">
+                  <span class="timeline-icon">
+                    <svg
+                      class="icon"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      set:html={icons.camera}
+                    />
+                  </span>
+
+                  <div class="timeline-content">
+                    <div class="timeline-meta">
+                      <h3 class="headline-sm">Photobox session</h3>
+                      <span class="timeline-time">19:00 · SMB</span>
+                    </div>
+
+                    <p class="body-sm muted">
+                      Stepping into the booth for a few candid birthday strips
+                      to keep in our wallets.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="timeline-item">
+                  <span class="timeline-icon">
+                    <svg
+                      class="icon"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      set:html={icons.restaurant}
+                    />
+                  </span>
+
+                  <div class="timeline-content">
+                    <div class="timeline-meta">
+                      <h3 class="headline-sm">Romantic dinner</h3>
+                      <span class="timeline-time">19:30 · Pancious SMB</span>
+                    </div>
+
+                    <p class="body-sm muted">
+                      A cozy dinner for two with your favorite dishes, warm
+                      conversation, and a quiet birthday toast.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="timeline-item">
+                  <span class="timeline-icon">
+                    <svg
+                      class="icon"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      set:html={icons.gift}
+                    />
+                  </span>
+
+                  <div class="timeline-content">
+                    <div class="timeline-meta">
+                      <h3 class="headline-sm">Gift reveal</h3>
+                      <span class="timeline-time">20:00 · Pancious SMB</span>
+                    </div>
+
+                    <p class="body-sm muted">
+                      A sweet ending to dinner as you unwrap the birthday
+                      surprise I have been saving for you.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+
+              <footer class="invitation-footer">
+                <div class="dress-code">
+                  <span class="label">Dress code</span>
+                  <span class="body-md ink">
+                    Something warm &amp; comfortable
+                  </span>
+                </div>
+
+                <button
+                  id="btn-rsvp-invitation"
+                  type="button"
+                  class="action action-primary"
+                  aria-pressed="false"
+                >
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    set:html={icons.heart}
+                  />
+                  <span id="rsvp-label">Count me in</span>
+                </button>
+              </footer>
+            </article>
+          </section>
         </div>
       </main>
 
@@ -492,9 +651,9 @@ const countdownTiles = [
     }
 
     /* =========================================================
-       Design tokens (di-scope ke halaman ini supaya tidak
-       bentrok dengan variabel & Tailwind theme global project)
-       ========================================================= */
+               Design tokens (di-scope ke halaman ini supaya tidak
+               bentrok dengan variabel & Tailwind theme global project)
+               ========================================================= */
     .birthday-page {
       --bg: #fdf8f5;
       --ink: #3a282c;
@@ -532,7 +691,7 @@ const countdownTiles = [
     }
 
     /* Global CSS project punya aturan untuk section/h1/h2/footer,
-       jadi semuanya di-reset eksplisit di sini. */
+               jadi semuanya di-reset eksplisit di sini. */
     .birthday-page h1,
     .birthday-page h2,
     .birthday-page h3,
@@ -563,8 +722,8 @@ const countdownTiles = [
     }
 
     /* =========================================================
-       Typography
-       ========================================================= */
+               Typography
+               ========================================================= */
     .label {
       font-family: var(--ff-body);
       font-size: 12px;
@@ -660,8 +819,8 @@ const countdownTiles = [
     }
 
     /* =========================================================
-       Icons
-       ========================================================= */
+               Icons
+               ========================================================= */
     .icon {
       width: 20px;
       height: 20px;
@@ -692,8 +851,8 @@ const countdownTiles = [
     }
 
     /* =========================================================
-       Top bar
-       ========================================================= */
+               Top bar
+               ========================================================= */
     .top-bar {
       display: flex;
       align-items: center;
@@ -703,8 +862,8 @@ const countdownTiles = [
     }
 
     /* =========================================================
-       Sections that switch by time (countdown <-> birthday)
-       ========================================================= */
+               Sections that switch by time (countdown <-> birthday)
+               ========================================================= */
     .state-section {
       animation: surfaceEnter 350ms var(--ease-enter) both;
     }
@@ -830,8 +989,8 @@ const countdownTiles = [
     }
 
     /* =========================================================
-       Buttons
-       ========================================================= */
+               Buttons
+               ========================================================= */
     .action {
       display: inline-flex;
       align-items: center;
@@ -883,8 +1042,8 @@ const countdownTiles = [
     }
 
     /* =========================================================
-       Gift options
-       ========================================================= */
+               Gift options
+               ========================================================= */
     .gift-options {
       display: flex;
       flex-direction: column;
@@ -913,13 +1072,32 @@ const countdownTiles = [
       }
     }
 
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 768px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
     .gift-card {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 16px;
       height: 100%;
-      padding: 32px;
+      padding: 24px;
       text-align: center;
       font: inherit;
       color: var(--ink);
@@ -966,8 +1144,8 @@ const countdownTiles = [
     }
 
     /* =========================================================
-       Gift details
-       ========================================================= */
+               Gift details
+               ========================================================= */
     .gift-details {
       display: flex;
       flex-direction: column;
@@ -1178,8 +1356,127 @@ const countdownTiles = [
     }
 
     /* =========================================================
-       Footer
+       Invitation
        ========================================================= */
+    .invitation-card {
+      gap: 32px;
+    }
+
+    .invitation-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .invitation-description {
+      max-width: 480px;
+      text-wrap: pretty;
+    }
+
+    .invitation-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 100%;
+      max-width: 672px;
+      margin: 0 auto;
+      padding: 0;
+      list-style: none;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      align-items: start;
+      gap: 16px;
+    }
+
+    .timeline-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      color: var(--rose);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 9999px;
+    }
+
+    .timeline-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      padding: 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .timeline-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+    }
+
+    .timeline-time {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      line-height: 20px;
+      font-variant-numeric: tabular-nums;
+      color: var(--rose);
+    }
+
+    .invitation-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .dress-code {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .timeline-item {
+        gap: 12px;
+      }
+
+      .timeline-content {
+        padding: 16px;
+      }
+
+      .timeline-meta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .invitation-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .invitation-footer .action {
+        width: 100%;
+      }
+    }
+
+    /* =========================================================
+               Footer
+               ========================================================= */
     .page-footer {
       display: flex;
       flex-wrap: wrap;
@@ -1192,8 +1489,8 @@ const countdownTiles = [
     }
 
     /* =========================================================
-       Accessibility
-       ========================================================= */
+               Accessibility
+               ========================================================= */
     @media (prefers-reduced-motion: reduce) {
       .candle-flame {
         animation: none;
@@ -1320,6 +1617,7 @@ const countdownTiles = [
         letter: $("#detail-letter"),
         pictures: $("#detail-pictures"),
         cake: $("#detail-cake"),
+        invitation: $("#detail-invitation"),
       };
 
       optionButtons.forEach((button) => {
@@ -1339,6 +1637,22 @@ const countdownTiles = [
             scrollTo(giftDetailContainer);
           }
         });
+      });
+
+      /* ---------- Invitation: RSVP ---------- */
+
+      const btnRsvp = $("#btn-rsvp-invitation");
+      const rsvpLabel = $("#rsvp-label");
+
+      btnRsvp?.addEventListener("click", () => {
+        const isAccepted = btnRsvp.getAttribute("aria-pressed") === "true";
+        const nextState = !isAccepted;
+
+        btnRsvp.setAttribute("aria-pressed", String(nextState));
+
+        if (rsvpLabel) {
+          rsvpLabel.textContent = nextState ? "I'm in!" : "Count me in";
+        }
       });
 
       /* ---------- Cake: blow candles & make a wish ---------- */
