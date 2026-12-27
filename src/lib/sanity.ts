@@ -92,12 +92,32 @@ export type SanityProjectImage = {
   };
 };
 
+export type SanityImage = {
+  _type: "image";
+  asset: {
+    _ref: string;
+    _type: "reference";
+  };
+  crop?: {
+    top: number;
+    bottom: number;
+    left: number;
+    right: number;
+  };
+  hotspot?: {
+    x: number;
+    y: number;
+    height: number;
+    width: number;
+  };
+};
+
 export type SanityProject = {
   _id: string;
   title: string;
   slug: string;
   excerpt: string;
-  coverImageUrl: string | null;
+  coverImage: SanityImage | null;
   images: SanityProjectImage[];
   tech: string[];
   primaryStack: string[];
