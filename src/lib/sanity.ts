@@ -26,6 +26,9 @@ export type SanityPost = {
   _id: string;
   title: string;
   slug: string;
+  typeApp: string;
+  typeCase: string;
+  role: string;
   excerpt: string;
   publishedAt: string;
   tags: string[];
@@ -66,16 +69,44 @@ export async function getPostBySlug(slug: string): Promise<SanityPost | null> {
 }
 
 /* SANITY STUDIO: PROJECTS */
+export type SanityProjectImage = {
+  _key: string;
+  _type: "image";
+  alt: string;
+  caption?: string;
+  asset: {
+    _ref: string;
+    _type: "reference";
+  };
+  crop?: {
+    top: number;
+    bottom: number;
+    left: number;
+    right: number;
+  };
+  hotspot?: {
+    x: number;
+    y: number;
+    height: number;
+    width: number;
+  };
+};
+
 export type SanityProject = {
   _id: string;
   title: string;
   slug: string;
   excerpt: string;
   coverImageUrl: string | null;
+  images: SanityProjectImage[];
   tech: string[];
+  primaryStack: string[];
+  deployment: string[];
   githubUrl?: string;
   liveUrl?: string;
   body?: unknown[];
+  outcome?: unknown[];
+  contribution?: unknown[];
   publishedAt: string;
 };
 
@@ -84,11 +115,23 @@ const PROJECT_LIST_FIELDS = `
   title,
   "slug": slug.current,
   excerpt,
-  "coverImageUrl": coverImage.asset->url,
+  coverImage,
+  images[]{
+    _key,
+    _type,
+    alt,
+    caption,
+    asset,
+    crop,
+    hotspot
+  },
+  outcome,
+  contribution,
   tech,
+  primaryStack,
+  deployment,
   githubUrl,
   liveUrl,
-  body,
   publishedAt
 `;
 
