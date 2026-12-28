@@ -1,0 +1,250 @@
+---
+import type { SanityProject } from "../../lib/sanity";
+import { urlFor } from "../../lib/image";
+
+interface Props {
+  project: SanityProject;
+}
+
+const { project } = Astro.props;
+
+const slides = (project.images ?? [])
+  .map((image) => {
+    const imageUrl = urlFor(image)?.width(1600).auto("format").url();
+
+    return {
+      key: image._key,
+      url: imageUrl,
+      alt: image.alt,
+      caption: image.caption || image.alt,
+    };
+  })
+  .filter((image): image is typeof image & { url: string } =>
+    Boolean(image.url),
+  );
+
+const totalSlides = slides.length;
+
+const formatCounter = (value: number) => String(value).padStart(2, "0");
+---
+
+{totalSlides > 0 && (
+  <section class="max-w-6xl mx-auto px-6 md:px-8 lg:px-16 pb-16">
+    <div
+      data-project-carousel
+      class="bg-surface border border-border rounded-md p-3 md:p-4 flex flex-col gap-4"
+    >
+      {/* Main Slide Viewport */}
+      <div class="relative w-full aspect-video bg-surface-muted border border-border rounded-sm overflow-hidden">
+        <div
+          data-carousel-track
+          class="flex h-full transition-transform duration-300 ease-out"
+        >
+          {slides.map((slide) => (
+            <figure class="w-full h-full shrink-0">
+              <img
+                src={slide.url}
+                alt={slide.alt}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover"
+              />
+            </figure>
+          ))}
+        </div>
+
+        {/* Previous / Next Controls */}
+        {totalSlides > 1 && (
+          <>
+            <button
+              type="button"
+              data-carousel-prev
+              aria-label="Previous project image"
+              class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 bg-surface/95 border border-border text-text hover:bg-surface-muted rounded-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <span class="text-body-lg" aria-hidden="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="m15.26 4.54l-4.63 4.62c-1.34 1.34-2 2-2 2.83c-.01.83.66 1.5 2 2.83l4.63 4.64"
+                  />
+                </svg>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              data-carousel-next
+              aria-label="Next project image"
+              class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 bg-surface/95 border border-border text-text hover:bg-surface-muted rounded-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <span class="text-body-lg" aria-hidden="true">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="m9 4.52l4.64 4.64c1.34 1.34 2 2 2 2.83s-.66 1.5-2 2.83L9 19.48"
+                  />
+                </svg>
+              </span>
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* Caption, Counter, & Thumbnail Strip */}
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 px-1 pb-1">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-3">
+            <span
+              data-carousel-counter
+              class="font-meta text-meta-sm text-text-secondary tabular-nums"
+              aria-live="polite"
+            >
+              {formatCounter(1)} / {formatCounter(totalSlides)}
+            </span>
+
+            <span class="font-meta text-meta-sm text-text-secondary">·</span>
+
+            <span
+              data-carousel-caption
+              class="font-label text-label-md text-text"
+            >
+              {slides[0].caption}
+            </span>
+          </div>
+        </div>
+
+        {totalSlides > 1 && (
+          <div
+            aria-label="Choose project screenshot"
+            class="flex items-center gap-3"
+          >
+            {slides.map((slide, index) => (
+              <button
+                type="button"
+                data-carousel-thumb
+                data-index={index}
+                aria-label={`${slide.caption}`}
+                aria-pressed={index === 0 ? "true" : "false"}
+                class:list={[
+                  "w-20 aspect-video rounded-sm overflow-hidden border-2 transition-all duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface",
+                  index === 0
+                    ? "border-accent opacity-100"
+                    : "border-border opacity-70 hover:opacity-100",
+                ]}
+              >
+                <img
+                  src={slide.url}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll("[data-project-carousel]").forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>("[data-carousel-track]");
+    const prevButton = carousel.querySelector<HTMLButtonElement>(
+      "[data-carousel-prev]",
+    );
+    const nextButton = carousel.querySelector<HTMLButtonElement>(
+      "[data-carousel-next]",
+    );
+    const counter = carousel.querySelector<HTMLElement>(
+      "[data-carousel-counter]",
+    );
+    const caption = carousel.querySelector<HTMLElement>(
+      "[data-carousel-caption]",
+    );
+    const thumbnails = Array.from(
+      carousel.querySelectorAll<HTMLButtonElement>("[data-carousel-thumb]"),
+    );
+
+    if (!track) return;
+
+    const slides = Array.from(track.querySelectorAll("figure"));
+    const total = slides.length;
+
+    if (total <= 1) return;
+
+    let currentIndex = 0;
+
+    const updateCarousel = (index: number) => {
+      currentIndex = (index + total) % total;
+
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+      if (counter) {
+        counter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      }
+
+      if (caption) {
+        const activeImage = slides[currentIndex].querySelector("img");
+        const activeCaption =
+          thumbnails[currentIndex]?.getAttribute("aria-label");
+
+        caption.textContent =
+          activeCaption?.replace(/^Show slide\d+: /, "") ||
+          activeImage?.alt ||
+          "";
+      }
+
+      thumbnails.forEach((thumbnail, index) => {
+        const isActive = index === currentIndex;
+
+        thumbnail.setAttribute("aria-pressed", String(isActive));
+        thumbnail.classList.toggle("border-accent", isActive);
+        thumbnail.classList.toggle("border-2", isActive);
+        thumbnail.classList.toggle("border-border", !isActive);
+        thumbnail.classList.toggle("border", !isActive);
+        thumbnail.classList.toggle("opacity-100", isActive);
+        thumbnail.classList.toggle("opacity-70", !isActive);
+      });
+    };
+
+    prevButton?.addEventListener("click", () => {
+      updateCarousel(currentIndex - 1);
+    });
+
+    nextButton?.addEventListener("click", () => {
+      updateCarousel(currentIndex + 1);
+    });
+
+    thumbnails.forEach((thumbnail) => {
+      thumbnail.addEventListener("click", () => {
+        const index = Number(thumbnail.dataset.index);
+        updateCarousel(index);
+      });
+    });
+
+    updateCarousel(0);
+  });
+</script>
