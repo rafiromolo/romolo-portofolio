@@ -69,29 +69,6 @@ export async function getPostBySlug(slug: string): Promise<SanityPost | null> {
 }
 
 /* SANITY STUDIO: PROJECTS */
-export type SanityProjectImage = {
-  _key: string;
-  _type: "image";
-  alt: string;
-  caption?: string;
-  asset: {
-    _ref: string;
-    _type: "reference";
-  };
-  crop?: {
-    top: number;
-    bottom: number;
-    left: number;
-    right: number;
-  };
-  hotspot?: {
-    x: number;
-    y: number;
-    height: number;
-    width: number;
-  };
-};
-
 export type SanityImage = {
   _type: "image";
   asset: {
@@ -112,31 +89,62 @@ export type SanityImage = {
   };
 };
 
+export type SanityProjectImage = SanityImage & {
+  _key: string;
+  alt: string;
+  caption?: string;
+};
+
 export type SanityProject = {
   _id: string;
   title: string;
   slug: string;
-  excerpt: string;
+
+  typeApp: string;
+  typeCase: string;
+  role: string;
+  timeline: string;
+
   coverImage: SanityImage | null;
-  images: SanityProjectImage[];
-  tech: string[];
-  primaryStack: string[];
-  deployment: string[];
-  githubUrl?: string;
-  liveUrl?: string;
+  excerpt?: string;
+
   body?: unknown[];
+  images?: SanityProjectImage[];
   outcome?: unknown[];
   contribution?: unknown[];
+  problem?: unknown[];
+
   publishedAt: string;
+
+  tech?: string[];
+  primaryStack?: string[];
+  deployment?: string[];
+
+  githubUrl?: string;
+  liveUrl?: string;
 };
 
 const PROJECT_LIST_FIELDS = `
   _id,
   title,
   "slug": slug.current,
+
+  typeApp,
+  typeCase,
+  role,
+  timeline,
+
+  coverImage {
+    _type,
+    asset,
+    crop,
+    hotspot
+  },
+
   excerpt,
-  coverImage,
-  images[]{
+
+  body,
+  images[] {
     _key,
     _type,
     alt,
@@ -145,14 +153,19 @@ const PROJECT_LIST_FIELDS = `
     crop,
     hotspot
   },
+
   outcome,
   contribution,
+  problem,
+
+  publishedAt,
+
   tech,
   primaryStack,
   deployment,
+
   githubUrl,
-  liveUrl,
-  publishedAt
+  liveUrl
 `;
 
 export async function getAllProjects(): Promise<SanityProject[]> {
@@ -172,8 +185,7 @@ export async function getProjectBySlug(
 
   return sanityClient.fetch(
     `*[_type == "project" && slug.current == $slug][0] {
-      ${PROJECT_LIST_FIELDS},
-      body
+      ${PROJECT_LIST_FIELDS}
     }`,
     { slug },
   );
