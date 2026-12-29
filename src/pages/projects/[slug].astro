@@ -33,10 +33,20 @@ const bodyHtml = project.body
   : "";
 
 const problemHtml = project.problem ? toHTML(project.problem as any) : "";
-const contributionHtml = project.contribution
+const contributionHtml = project.contribution?.length
   ? toHTML(project.contribution as any)
   : "";
 const outcomeHtml = project.problem ? toHTML(project.outcome as any) : "";
+
+// Get next project
+const projects = await getAllProjects();
+
+const currentIndex = projects.findIndex((item) => item.slug === project.slug);
+
+const nextProject =
+  currentIndex >= 0 && currentIndex < projects.length - 1
+    ? projects[currentIndex + 1]
+    : null;
 ---
 
 <Layout title={`${project.title} - Rafi Romolo`}>
@@ -299,16 +309,27 @@ const outcomeHtml = project.problem ? toHTML(project.outcome as any) : "";
             >
               Role &amp; Contribution
             </h2>
-            <p
-              data-design-text-token="body-md"
-              class="font-body text-body-md text-text-secondary max-w-prose text-pretty"
-              set:html={contributionHtml}
-            />
+            <div class="contribution-content">
+              <Fragment
+                data-design-text-token="body-md"
+                class="font-body text-body-md text-text-secondary max-w-prose text-pretty"
+                set:html={contributionHtml}
+              />
+            </div>
           </article>
 
           <article class="pt-8 border-t border-border flex flex-col gap-4">
-            <h2 data-design-text-token="h2" class="font-h2 text-h2-mobile md:text-h2 text-text">Outcome</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary max-w-prose text-pretty" set:html={outcomeHtml} />
+            <h2
+              data-design-text-token="h2"
+              class="font-h2 text-h2-mobile md:text-h2 text-text"
+            >
+              Outcome
+            </h2>
+            <p
+              data-design-text-token="body-md"
+              class="font-body text-body-md text-text-secondary max-w-prose text-pretty"
+              set:html={outcomeHtml}
+            />
           </article>
         </div>
       </div>
@@ -318,16 +339,42 @@ const outcomeHtml = project.problem ? toHTML(project.outcome as any) : "";
   <!-- Next Project / Back Navigation -->
   <section class="border-t border-border">
     <div class="max-w-6xl mx-auto px-6 md:px-8 lg:px-16 py-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div class="flex flex-col gap-1">
-        <span data-design-text-token="meta-sm" class="font-meta text-meta-sm uppercase tracking-wider text-text-secondary">Next Project</span>
-        <a href="" class="font-h3 text-h3-mobile md:text-h3 text-text hover:text-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
-          Romolo Portfolio &amp; CMS →
-        </a>
-      </div>
+      {nextProject && (
+        <div class="flex flex-col gap-1">
+          <span class="font-meta text-meta-sm uppercase tracking-wider text-text-secondary">
+            Next Project
+          </span>
 
-      <a href="" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-transparent border border-border text-text hover:bg-surface-muted rounded-sm px-6 py-3 font-button text-button-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg">
-        <span data-design-text-token="button-md">Discuss a Similar Project</span>
+          <a
+            href={`/projects/${nextProject.slug}`}
+            class="font-h3 text-h3-mobile md:text-h3 text-text hover:text-accent transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+          >
+            {nextProject.title} →
+          </a>
+        </div>
+      )}
+
+      <a
+        href=""
+        data-component-id="button-secondary"
+        data-component-type="button"
+        data-component-variant="secondary"
+        class="inline-flex items-center justify-center bg-transparent border border-border text-text hover:bg-surface-muted rounded-sm px-6 py-3 font-button text-button-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+      >
+        <span data-design-text-token="button-md">
+          Discuss a Similar Project
+        </span>
       </a>
     </div>
   </section>
+
+  <style>
+    .contribution-content :global(ul) {
+      list-style-type: disc;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-3);
+      padding-left: var(--spacing-4);
+    }
+  </style>
 </Layout>
