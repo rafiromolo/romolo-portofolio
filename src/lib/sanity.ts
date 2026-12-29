@@ -191,6 +191,16 @@ export async function getProjectBySlug(
   );
 }
 
+export async function getAllProjectTypeApps(): Promise<string[]> {
+  if (!sanityClient) return [];
+
+  const typeApps = await sanityClient.fetch<string[]>(`
+    *[_type == "project" && defined(typeApp) && typeApp != ""].typeApp
+  `);
+
+  return [...new Set(typeApps)].sort();
+}
+
 /* SANITY STUDIO: CAREER */
 export type SanityCareer = {
   _id: string;
