@@ -1,5 +1,6 @@
 import { createClient, type SanityClient } from "@sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
+import type { PortableTextBlock } from "@portabletext/types";
 
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
 const dataset = import.meta.env.PUBLIC_SANITY_DATASET || "production";
@@ -208,8 +209,8 @@ export type SanityCareer = {
   company: string;
   period: string;
   isCurrent: boolean;
-  summary: string[];
-  details: string[];
+  summary: PortableTextBlock[];
+  details: PortableTextBlock[];
 };
 
 const CAREER_LIST_FIELDS = `
